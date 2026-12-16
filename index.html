@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doomsday cheat sheet</title>
+<meta name="claude:search" content="A spoiler-safe family cheat sheet for Avengers: Doomsday. It has a quick pre-movie catch-up, a who's-who of every confirmed character grouped by team with the movies they appeared in, a guide to look-alike multiverse versions, a what-about guide to missing heroes, a list of unanswered questions, short explainers on the Time Heist, the Loki show and the multiverse, an animated side-by-side map of every universe's timeline with branch points, tap-to-define terms, and an A–Z index of places, items and terms. A search box and a dim red theater mode make it usable in a dark cinema. Think of it as a viewer's companion or field guide, with a PDF edition to download.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1213">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doomsday">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1213;--pan:#171b1d;--line:#2a3033;--ink:#eeeae3;--mut:#a3a9a6;--acc:#ff4a3d;--doom:#5fb37a;--hi:#ffffff}
+:root.th{--bg:#000;--pan:#070000;--line:#2a0603;--ink:#c8382a;--mut:#8a2a1f;--acc:#d8402f;--doom:#c8382a;--hi:#e0503f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0;color:var(--hi)}
+h2{font-size:clamp(30px,5vw,44px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.th .noth{display:none!important}
+#pop{position:fixed;z-index:30;max-width:min(340px,calc(100vw - 16px));background:var(--pan);border:1px solid var(--acc);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6);font-size:15px;line-height:1.45}
+#pop b{font:600 19px Oswald,Impact,sans-serif;color:var(--hi)}#pop i{font-style:normal;font-size:12px;color:var(--mut);margin-left:8px}#pop p{margin:6px 0 0}
+.gl{border-bottom:1px dotted var(--acc);cursor:help}.gl:hover{color:var(--hi)}.th #pop{background:#000}
+.pdf .bar,.pdf .ctl,.pdf #tf,.pdf #xf,.pdf .pdfl,.pdf .mh{display:none!important}
+.pdf .c,.pdf .ev,.pdf .uq li,.pdf .ix>div,.pdf .steps li,.pdf .hw>div,.pdf .wh{break-inside:avoid}
+.pdf .ubu[open]>summary b::after{content:none}.pdf .map,.pdf .now{break-inside:avoid}.pdf .pdfnote{display:block!important}.pdf a.gl{color:inherit;text-decoration:none}
+@page{size:5.5in 8.5in;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.bar input{flex:1 1 220px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font-size:17px;padding:0 14px}
+.bar input::placeholder{color:var(--mut)}
+#thb{height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:600;white-space:nowrap}
+#thb[aria-pressed=true]{background:var(--acc);color:#000}
+.bar .nav{display:flex;flex-wrap:nowrap;gap:18px;overflow-x:auto;font-size:15px;color:var(--mut);padding-bottom:8px}
+.nav a{text-decoration:none;flex:none;padding:4px 0}
+.nav a:hover{color:var(--ink)}
+#res{display:none;padding:14px 0 18px}
+#res.on{display:block}
+#res .cnt{color:var(--mut);font-size:14px;margin-bottom:10px}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Who's that? Type a name, place or word…" autocomplete="off" aria-label="Search characters and terms">
+    <button id="thb" aria-pressed="false" title="Dim red screen for use in the theater">Theater mode</button>
+  </div>
+  <div class="wrap nav"><a href="#catch">Catch-up</a><a href="#exp">Explainers</a><a href="#tl">Timeline</a><a href="#who">Who's who</a><a href="#idx">Index A–Z</a><a href="#extra">If you have 30 minutes</a></div>
+  <div class="wrap"><div id="res" aria-live="polite"></div></div>
+</div>
+
+<style>
+.hero{padding-block:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,7vw,64px);text-transform:uppercase;letter-spacing:.01em}
+.hero p{font-size:17px;max-width:60ch;color:var(--ink)}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:15px;margin-top:14px}
+.hero .meta b{color:var(--hi);font-weight:600}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="wrap hero">
+  <div>
+    <h1>Avengers: Doomsday cheat sheet</h1>
+    <p>Everything the family needs to follow Doomsday, built only from Marvel's announcements, trailers and earlier movies. No leaks. Anything that's a fan theory is labelled <b>Theory</b>. During the movie, tap <b>Theater mode</b>, turn your brightness down, and search a name.</p>
+    <div class="meta"><span>Opens <b>Fri, Dec 18</b></span><span>Rated <b>PG-13</b></span><span>Listed at about <b>2 hr 45 min</b></span><span>Next: <b>Secret Wars</b>, Dec 2027</span><span>Stay through the <b>credits</b></span></div>
+  </div>
+  <svg class="noth" viewBox="0 0 520 400" role="img" aria-label="Three universes colliding with Doom at the center">
+    <defs>
+      <radialGradient id="g1" cx="35%" cy="35%"><stop offset="0" stop-color="#ff7a6e"/><stop offset="1" stop-color="#7a1410"/></radialGradient>
+      <radialGradient id="g2" cx="35%" cy="35%"><stop offset="0" stop-color="#7fb4ff"/><stop offset="1" stop-color="#0f2f6e"/></radialGradient>
+      <radialGradient id="g3" cx="35%" cy="35%"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#6e4a08"/></radialGradient>
+    </defs>
+    <ellipse cx="260" cy="372" rx="210" ry="18" fill="#000" opacity=".5"/>
+    <circle cx="168" cy="150" r="118" fill="url(#g1)" opacity=".92"/>
+    <circle cx="352" cy="150" r="118" fill="url(#g2)" opacity=".85"/>
+    <circle cx="260" cy="268" r="104" fill="url(#g3)" opacity=".85"/>
+    <g stroke="#e9fff0" stroke-width="2.5" fill="none" stroke-linecap="round">
+      <path d="M260 150 l-14 30 l18 12 l-10 28"/><path d="M260 150 l20 -24 l-8 -26"/><path d="M264 192 l26 18 l20 -6"/><path d="M254 220 l-22 14 l-26 -4"/>
+    </g>
+    <circle cx="258" cy="190" r="30" fill="#0f1213" stroke="var(--doom)" stroke-width="3"/>
+    <text x="258" y="196" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-size="17" fill="var(--doom)">DOOM</text>
+    <g font-family="Oswald,Impact,sans-serif" fill="#fff" text-anchor="middle">
+      <text x="130" y="110" font-size="22">Earth-616</text><text x="130" y="132" font-size="14" font-family="Inter,sans-serif">Avengers · our MCU</text>
+      <text x="392" y="110" font-size="22">Earth-828</text><text x="392" y="132" font-size="14" font-family="Inter,sans-serif">Fantastic Four</text>
+      <text x="260" y="318" font-size="22">X-Men world</text><text x="260" y="340" font-size="14" font-family="Inter,sans-serif">the 2000s X-Men films</text>
+    </g>
+  </svg>
+</header>
+<p class="wrap pdfnote" style="display:none;color:var(--mut);font-size:14px;margin:0 auto 18px">PDF edition. The interactive version, with search, tap-to-define terms and the animated timeline, is at <a href="https://cheesemochi.github.io/AvengersDoomsdayGuide/" style="color:var(--acc)">cheesemochi.github.io/AvengersDoomsdayGuide</a>. Underlined words link to their index entry.</p>
+
+<style>
+#catch{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,56px)}
+#catch .lede{color:var(--mut);margin:8px 0 22px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.steps li{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0}
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}
+.know div{border-left:3px solid var(--acc);padding:2px 0 2px 14px}
+.know h3{font-size:20px;margin-bottom:6px}
+.know ul{margin:0;padding-left:18px}
+.know .unk{grid-column:1/-1;margin-top:6px}.unk .mh{color:var(--mut);margin:2px 0 10px}
+.uq{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px}.uq b{color:var(--hi)}.uq a{color:var(--acc);font-weight:600;white-space:nowrap}
+.th .steps li{background:#000}
+</style>
+<section id="catch" class="wrap">
+  <h2>The 2-minute catch-up</h2>
+  <p class="lede">Read this in the car. Six things and you're ready.</p>
+  <ol class="steps">
+    <li><h3>The Avengers broke time to win</h3><p>In <b>Endgame</b> they did a "Time Heist": they went back in time, borrowed the Infinity Stones and undid Thanos's Snap. Tony died. <b>Steve stayed in the past</b> to live with Peggy, and an old Steve handed <b>Sam</b> the shield.</p></li>
+    <li><h3>Loki cracked open the multiverse</h3><p>During the heist, 2012 <b>Loki</b> escaped and was caught by the TVA, which deleted every alternate timeline. In his show, he and Sylvie (another Loki) took down its boss, ending the deleting. Now Loki holds every timeline together himself, as the <b>God of Stories</b>.</p></li>
+    <li><h3>Now three universes are colliding</h3><p>With so many universes, they've started colliding. Doctor Strange's movies called that an <b>incursion</b>: one or both get wiped out. Next in line: ours, the <b>Fantastic Four's</b> retro-1960s world and the original <b>X-Men</b> movies' world. The final trailer blames the Time Heist.</p></li>
+    <li><h3>Enter Doctor Doom</h3><p>Robert Downey Jr., but <b>not Tony Stark</b>. Doom rules the small country of Latveria and mixes science with sorcery. He says the heroes are living <b>"stolen lives"</b> and must give them back. He's been collecting power: baby Franklin, Bruce Banner, the Scarlet Witch.</p></li>
+    <li><h3>The Avengers are split in two</h3><p><b>Sam</b> is Captain America with his own Avengers. <b>Bucky</b> leads the ex-Thunderbolts, now branded the <b>New Avengers</b>, and the two teams are fighting over the name. <b>Thor</b> is the last original Avenger still in the game, raising his adopted daughter.</p></li>
+    <li><h3>So Steve gets pulled back</h3><p>He's happily married to Peggy with a young son and wants to stay retired. Then <b>Loki</b> knocks (the new Endgame: Encore scene), and years later, with their son a teenager, the <b>Fantastic Four</b> land in the yard and take Steve to the present.</p></li>
+  </ol>
+  <div class="know">
+    <div><h3>What the trailers show</h3><ul><li>Thor tells a room of strangers they'll need a miracle. The miracle is Steve, who lifts Mjolnir again.</li><li>Doom flicks Thor's axe away with two fingers.</li><li>Avengers and X-Men fight at the X-Mansion. Gambit vs. Shang-Chi, Mystique disguised as Yelena, Sam vs. Cyclops.</li><li>Doom raises giant Sentinel robots. Cyclops yells "To me, my X-Men!"</li></ul></div>
+    <div class="unk"><h3>Unanswered questions</h3><p class="mh">If someone asks one of these, they didn't miss anything. The movies haven't explained it yet.</p>
+      <ul class="uq">
+        <li><b>How does it end?</b> It doesn't, yet. Doomsday is part one of two, so expect a cliffhanger. Secret Wars finishes it in December 2027.</li>
+        <li><b>Where are Spider-Man, Hulk and the rest?</b> Not on the cast list, though some have been teased. <a href="#where">What about…?</a></li>
+        <li><b>Where do Steve and Peggy actually live?</b> Our universe's past, a branch, or the Fantastic Four's Earth-828? Many fans think 828. Marvel hasn't said. <a href="#tl">Timeline</a></li>
+        <li><b>How is young Steve here if old Steve gave Sam the shield in 2023?</b> Not explained.</li>
+        <li><b>The TVA said the Time Heist was "supposed to happen,"</b> but the trailer blames the heist for the collisions and doesn't say how. <a href="#ex-heist">Explainer</a></li>
+        <li><b>Who is Doom, and why does he look like Tony Stark?</b> Marvel says he isn't Tony. Where he comes from hasn't been revealed. <a href="#ex-doom">Explainer</a></li>
+        <li><b>What does Doom want with Franklin, Banner, Wanda and Strange?</b> He's collecting powerful people. Why is still a mystery.</li>
+        <li><b>Which X-Men are these?</b> Xavier died in Logan and in Multiverse of Madness, yet here he's alive. Which timeline they come from isn't confirmed. <a href="#ex-xmen">Explainer</a></li>
+        <li><b>Who are the robed figures walking with Doom?</b> They look like witches; Wanda may be one. Not confirmed.</li>
+      </ul></div>
+  </div>
+</section>
+
+<style>
+#exp{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,56px)}
+.ex{display:grid;gap:10px;margin-top:18px;max-width:860px}
+.ex details{background:var(--pan);border:1px solid var(--line);border-radius:14px}
+.ex summary{cursor:pointer;padding:16px 18px;min-height:56px;display:flex;flex-direction:column;justify-content:center;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary b{font:600 22px/1.15 Oswald,Impact,sans-serif;color:var(--hi)}
+.ex summary span{color:var(--mut);font-size:15px}
+.ex details[open] summary{border-bottom:1px solid var(--line)}
+.ex .body{padding:4px 18px 16px}
+.ex .body p{margin:12px 0 0;max-width:68ch}
+.ex .body p b{color:var(--hi)}
+.th .ex details{background:#000}
+</style>
+<section id="exp" class="wrap">
+  <h2>Explainers</h2>
+  <p style="color:var(--mut);margin:8px 0 0">A few paragraphs each, for anyone who wants more than the catch-up. Tap one to open it.</p>
+  <div class="ex" id="exl">
+
+    <details id="ex-one"><summary><b>One universe, then many: the simple version</b><span>Start here if "multiverse" makes your eyes glaze over</span></summary><div class="body">
+      <p><b>For most of the movies there was really only one timeline.</b> Behind the scenes, an agency called the TVA quietly deleted any alternate version of history the moment it started to split off. That's why the Avengers never ran into other universes.</p>
+      <p><b>In Loki's TV show, the man running the TVA died, and the deleting stopped.</b> Alternate timelines started branching off everywhere, even from points far back in history. Each branch grows into a full universe with its own past. That's how the Fantastic Four's world can still be in the 1960s, and the old X-Men movies' world can have its own history.</p>
+      <p><b>Loki now holds all those branches together</b>, but there are too many universes, and they've started crashing into each other. Each crash is called an incursion, and when two universes collide, one or both can be destroyed.</p>
+      <p><b>The puzzle the movie seems built around:</b> when Loki asked, the TVA told him the Avengers' time travel in Endgame was "supposed to happen." Yet the final trailer blames that Time Heist for the collisions, and Doom wants the heroes' "stolen lives" back.</p>
+    </div></details>
+
+    <details id="ex-heist"><summary><b>How the Endgame Time Heist kicked this off</b><span>Why the Avengers' biggest win is causing their next disaster</span></summary><div class="body">
+      <p>In <b>Endgame</b>, the Avengers couldn't undo the Snap with the stones Thanos had destroyed, so they went back in time to 2012, 2013 and 2014 and borrowed the six Infinity Stones from the past. Bruce then snapped everyone back.</p>
+      <p>The Ancient One gave Bruce the rule in 2012. Taking a stone out of its moment <b>splits off a new branch of reality</b>, a whole alternate timeline. Bruce promised to return every stone to the exact moment it was taken, and at the end Steve went back to do it.</p>
+      <p>Two things went wrong. First, the 2012 heist was botched, and <b>2012 Loki grabbed the Tesseract and vanished</b>. That created a branch that never got fixed and started the Loki show. Second, <b>Steve returned the stones and then stayed</b>, living a whole life with Peggy in a past he wasn't supposed to be in, and only came back to hand Sam the shield as an old man.</p>
+      <p>The final Doomsday trailer connects the dots: the heist is what set the multiverse on its collision course. Doom says the heroes are living <b>"stolen lives"</b> that must be given back. He means the timeline changes that let people live who otherwise wouldn't, and Steve and Peggy's family is front and center.</p>
+      <p><span class="tag">Theory</span> Fans are split on whether Steve's life with Peggy happened in our universe's past or in a separate branch, and the movie may finally answer it. The new Endgame: Encore ending, where Loki knocks and says "I can help you. Both of you," suggests their happy ending is a problem someone has been covering up.</p>
+    </div></details>
+
+    <details id="ex-loki"><summary><b>The Loki show in five minutes</b><span>Two seasons on Disney+ (2021, 2023)</span></summary><div class="body">
+      <p><b>Season 1.</b> The 2012 Loki who escaped with the Tesseract is arrested by the <b>TVA</b> (Time Variance Authority), a 1970s-looking office outside of time that "prunes" any branch that splits from the one approved <b>Sacred Timeline</b>. Agent <b>Mobius</b> (Owen Wilson) recruits Loki to hunt another Loki variant, <b>Sylvie</b>. Loki learns that the TVA's agents are kidnapped variants with their memories wiped. He also watches the Loki we knew die in Infinity War, which changes him.</p>
+      <p>Loki and Sylvie reach the Citadel at the <b>End of Time</b> and find <b>He Who Remains</b>, the man who built the TVA. He says he's been pruning branches to prevent a war between his own variants, and he lets Sylvie kill him. The timeline instantly branches in every direction: the <b>multiverse is born</b>.</p>
+      <p><b>Season 2.</b> The TVA's machine for weaving timelines, the <b>Temporal Loom</b>, can't handle infinite branches and starts to explode. Loki discovers he can "time-slip" and spends what amounts to centuries reliving the same moments, trying to save everyone. Nothing works.</p>
+      <p>So he makes a sacrifice. He destroys the Loom, walks to the End of Time and <b>holds every branching timeline together himself</b>. He sits on a throne at the center of a tree of glowing timelines, alone, as the <b>God of Stories</b>. The TVA is now free to protect all the branches instead of deleting them.</p>
+      <p><b>Why it matters:</b> Loki is the multiverse's caretaker, so if universes are colliding, he's the first to know. That's why he turns up at Steve's door with a TVA badge. (Marvel later dropped the war between He Who Remains' variants. Doom is the big bad now.)</p>
+    </div></details>
+
+    <details id="ex-multi"><summary><b>Multiverse rules: branches, variants, incursions</b><span>The physics of the movie, in plain English</span></summary><div class="body">
+      <p>There are <b>infinite universes</b>, each with its own versions of people, called <b>variants</b>. New ones keep splitting off as <b>branches</b> whenever history changes. Marvel tags them with numbers: <b>Earth-616</b> is ours, and <b>Earth-828</b> is the Fantastic Four's.</p>
+      <p><b>No Way Home</b> showed how dangerous mixing universes is: Strange's spell pulled villains and other Spider-Men into ours. <b>Multiverse of Madness</b> named the worst-case scenario. An <b>incursion</b> is when two universes collide and one or both get destroyed. Its post-credits scene told Strange he'd caused one.</p>
+      <p><b>Deadpool &amp; Wolverine</b> added that some universes have an <b>anchor being</b>, a key person whose death makes their world slowly die. It also showed <b>the Void</b>, a wasteland at the end of time where the TVA dumps what it prunes.</p>
+      <p>In Endgame: Encore's IMAX scene, the TVA watches two Earths about to collide, start firing on each other, and then more worlds collapsing. Doomsday's three universes are next in line.</p>
+    </div></details>
+
+    <details id="ex-doom"><summary><b>Who is Doctor Doom?</b><span>Comics background and the MCU breadcrumbs</span></summary><div class="body">
+      <p>In the comics, <b>Victor von Doom</b> is the ruler of the small European country of <b>Latveria</b>, and Reed Richards' bitter rival from college. An experiment scarred his face; he hides it behind a metal mask and armor and mixes cutting-edge science with sorcery. He's often called Marvel's greatest villain because he genuinely believes only he can save the world, by ruling it.</p>
+      <p><b>The MCU breadcrumbs so far:</b> a hooded Doom sat with baby Franklin in <b>First Steps'</b> mid-credits scene. In <b>Endgame: Encore</b> he came for Bruce Banner, and the final stinger replaced the sound of Tony building his first suit with someone hammering out <b>Doom's mask in a cave</b>. In <b>VisionQuest's</b> finale he dug the Scarlet Witch out of Mount Wundagore: "Your power will be mine." And in a scene added to <b>Brand New Day's</b> re-release, Doctor Strange warns Wong that Doom is capturing anyone capable of stopping him.</p>
+      <p>Robert Downey Jr. plays him, but Marvel says he is <b>not a Tony Stark variant</b>. Where Doom comes from hasn't been revealed.</p>
+      <p><span class="tag">Theory</span> In the 2015 Secret Wars comic, the universes collide until almost nothing is left, and Doom stitches the survivors together into one patchwork planet, <b>Battleworld</b>, ruled by himself as a god. With Avengers: Secret Wars next December, many fans expect Doomsday to head that way.</p>
+    </div></details>
+
+    <details id="ex-teams"><summary><b>Why there are two Avengers teams</b><span>Brave New World and Thunderbolts*, both 2025</span></summary><div class="body">
+      <p>After Endgame there were no Avengers. In <b>Captain America: Brave New World</b>, Sam Wilson, now Cap, deals with President Ross (who becomes the Red Hulk) and a scramble over <b>adamantium</b>, the unbreakable metal found in the giant dead Celestial in the Indian Ocean. Ross ends up asking Sam to <b>rebuild the Avengers</b>. A post-credits warning says other worlds are coming.</p>
+      <p>Meanwhile, in <b>Thunderbolts*</b>, a shady CIA director, Valentina, sends a group of disposable ex-assassins to kill each other: <b>Yelena, Bucky, Red Guardian, John Walker and Ghost</b>. Instead they team up and save New York from <b>Bob</b>, the Sentry, whose dark side, the Void, turns people into shadows. Valentina spins it for the press by announcing them as the <b>New Avengers</b> and handing them the old Avengers Tower, now called Watchtower.</p>
+      <p>Thunderbolts*' post-credits scene jumps 14 months ahead: the New Avengers are annoyed that Sam is also using the name, and a strange ship enters Earth's orbit. It's the <b>Fantastic Four</b>. Doomsday picks up with both teams in the same room.</p>
+    </div></details>
+
+    <details id="ex-ff"><summary><b>The Fantastic Four: First Steps, quickly</b><span>The 2025 movie that introduced Earth-828</span></summary><div class="body">
+      <p>The Four live on <b>Earth-828</b>, a sunny, retro-futuristic 1960s world where they're the only superheroes and beloved celebrities. Four years earlier, a space mission exposed Reed, Sue, Johnny and Ben to cosmic rays and gave them powers.</p>
+      <p>As Sue's pregnancy is announced, the <b>Silver Surfer</b> arrives to announce that <b>Galactus</b>, a planet-eating giant, will devour Earth. He'll spare it in exchange for her unborn son, <b>Franklin</b>, who Galactus senses has enormous cosmic power. The family refuses, and the world backs them.</p>
+      <p>They beat Galactus, but Sue dies in the final fight. Baby Franklin touches her and <b>brings her back to life</b>, proof of how powerful he is. In the mid-credits scene, Sue finds Franklin sitting with a hooded figure: <b>Doom</b>.</p>
+      <p>Their spaceship shows up in our universe at the end of Thunderbolts*, and in the Doomsday trailer the Four are knocking on Steve Rogers' door.</p>
+    </div></details>
+
+    <details id="ex-xmen"><summary><b>How the old X-Men movies joined the MCU</b><span>Why Patrick Stewart and Ian McKellen are back</span></summary><div class="body">
+      <p>For about 20 years, 20th Century Fox, not Marvel Studios, owned the X-Men movies, which is why mutants never met the Avengers. That run started with <b>X-Men (2000)</b> and included X2, The Last Stand, the younger First Class cast and Logan. When Disney bought Fox in 2019, the characters came home.</p>
+      <p>Instead of rebooting, Marvel treated those movies as <b>another universe in the multiverse</b>. Patrick Stewart played a different-universe Xavier in Multiverse of Madness. Kelsey Grammer's Beast appeared at the end of <b>The Marvels</b>, when Monica Rambeau got stranded in the X-Men's world. <b>Deadpool &amp; Wolverine</b> (2024) brought in Fox's Deadpool universe, Earth-10005, plus Channing Tatum's Gambit, rescued from the Void.</p>
+      <p>Doomsday brings back the original X-Men cast, older now. Their universe is one of the three on the collision course, which is why the trailers show the Avengers fighting at the X-Mansion. It's also <b>Patrick Stewart's final film</b>.</p>
+    </div></details>
+
+    <details id="ex-wanda"><summary><b>Wanda: from WandaVision to Doom's prisoner</b><span>Why the Scarlet Witch might matter</span></summary><div class="body">
+      <p>After Vision died in Infinity War, a grieving Wanda used her powers to trap a New Jersey town inside a fake sitcom life with a recreated Vision and twin sons, <b>Billy and Tommy</b> (<b>WandaVision</b>). She let it all go, but learned she is the <b>Scarlet Witch</b>, a figure of prophecy, and began reading the evil <b>Darkhold</b>.</p>
+      <p>In <b>Multiverse of Madness</b>, the Darkhold drove her to hunt across universes for a world where her boys were real. She killed the Earth-838 Illuminati, then realized what she'd become, destroyed every copy of the Darkhold and brought <b>Mount Wundagore</b> down on herself. She was presumed dead.</p>
+      <p>The shows kept her family's story going: Billy returned in a teenager's body in <b>Agatha All Along</b>, and Vision reconnected with Tommy in <b>VisionQuest</b>. Then that finale's post-credits scene showed <b>Doom lifting the rubble off Wanda</b> and waking her. Elizabeth Olsen isn't on the Doomsday cast list.</p>
+      <p><span class="tag">Theory</span> She could be one of the robed "witches" seen walking with Doom in the trailer.</p>
+    </div></details>
+
+  </div>
+</section>
+
+<style>
+.map{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin:4px 0 26px}
+.map .mh{color:var(--mut);font-size:15px;margin:4px 0 8px;max-width:68ch}
+#msvg{display:block;width:100%;min-width:330px}
+.m text{font:12px Inter,system-ui,sans-serif;fill:var(--ink)}.m .tk{fill:var(--mut);font-size:11px}.m .ln{font-size:11.5px;font-weight:600}
+.m .ev2{opacity:.13;transition:opacity .5s}.m .ev2.on{opacity:1}.m .ring{opacity:0;transition:opacity .4s}.m .now .ring{opacity:1}
+.m .lab{font-weight:600;fill:var(--hi);opacity:0;transition:opacity .4s;paint-order:stroke;stroke:var(--pan);stroke-width:4px;stroke-linejoin:round}.m .now .lab{opacity:1}
+.m .arc{opacity:.1;transition:stroke-dashoffset 1.1s ease,opacity .5s}.m .arc.on{opacity:.75}.m .arc.now{opacity:1}
+.cap{min-height:104px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.cap b{font:600 20px Oswald,Impact,sans-serif;color:var(--hi)}.cap p{margin:4px 0 0;max-width:68ch}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.ctl button{min-width:44px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600}.ctl #mplay{border-color:var(--acc);color:var(--acc);min-width:84px}.ctl button[aria-pressed=true]{background:var(--acc);color:#000}.ctl #mall{margin-left:auto}
+#mctr{color:var(--mut);font-size:14px;min-width:44px;text-align:center}
+.th .map{background:#000}.th #msvg{filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(4) brightness(.65)}
+#tl{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,56px)}
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 22px}
+.now div{border-left:4px solid var(--c);padding:2px 0 2px 12px}
+.now b{display:block;font:600 36px/1 Oswald,Impact,sans-serif;color:var(--c)}
+.now span{display:block;color:var(--hi);font-weight:600;margin-top:4px}
+.now small{display:block;color:var(--mut);font-size:14px}
+.ubu>summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:56px;background:var(--pan);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.ubu>summary::-webkit-details-marker{display:none}.ubu>summary b{font:600 22px Oswald,Impact,sans-serif;color:var(--hi)}.ubu>summary b::after{content:" ▸";color:var(--acc)}.ubu[open]>summary b::after{content:" ▾"}.ubu>summary span{color:var(--mut);font-size:15px}.ubu[open]>summary{margin-bottom:14px}.th .ubu>summary{background:#000}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;align-items:start}
+.lane{background:var(--pan);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px 4px}
+.lane h3{font-size:23px}
+.lane>p{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.ev{position:relative;padding:0 0 16px 24px}
+.ev::before{content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:2px;background:var(--c);opacity:.4}
+.ev:last-child::before{display:none}
+.ev::after{content:"";position:absolute;left:1px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.ev.th2::after{background:transparent;border:2px dashed var(--c)}
+.ev .w{font:600 15px Oswald,Impact,sans-serif;color:var(--c);display:block}
+.ev strong{color:var(--hi);font-weight:600}
+.ev.big strong{color:var(--acc)}
+.ev p{margin:2px 0 0;font-size:15px}
+.xo{display:inline-block;font-size:13px;border:1px solid var(--xc);color:var(--xc);border-radius:6px;padding:0 6px;margin-top:5px}
+.th .lane{background:#000}.th .now b,.th .ev .w{color:var(--ink)}
+</style>
+<section id="tl" class="wrap">
+  <h2>Timeline: when it happens in each universe</h2>
+  <p style="color:var(--mut);margin:8px 0 0;max-width:68ch">Every universe keeps its own calendar, and they don't line up: when the Fantastic Four cross into our world, they're leaving the 1960s for the late 2020s. Each column runs in story order for one universe. Colored tags mark where a story crosses into another universe.</p>
+  <div class="now" id="now"></div>
+  <div class="map" id="map">
+    <h3 style="font-size:24px">All the timelines side by side</h3>
+    <p class="mh">Press Play and it walks through the story in 16 beats, or step through with the arrows. Diamonds mark branch points, where a timeline splits. Dashed lines and hollow dots are theories.</p>
+    <div class="scroll"><svg id="msvg" class="m" role="img" aria-label="Animated map of the universes' timelines side by side"></svg></div>
+    <div class="cap" id="mcap" aria-live="polite"></div>
+    <div class="ctl"><button id="mprev" aria-label="Previous step">◀</button><button id="mplay" aria-pressed="false">Play</button><button id="mnext" aria-label="Next step">▶</button><span id="mctr"></span><button id="mall" aria-pressed="false">Show all</button></div>
+  </div>
+  <details class="ubu"><summary><b>Universe by universe</b><span>Each universe's story in detail, with years</span></summary>
+  <div class="lanes" id="tll"></div>
+  <p style="color:var(--mut);font-size:14px;margin-top:14px;max-width:68ch">Not shown: Earth-838, the universe Doctor Strange visited in Multiverse of Madness. It isn't part of Doomsday.</p>
+  </details>
+</section>
+
+<style>
+#who{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,56px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.chips button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--pan);font-size:15px}
+.chips button[aria-pressed=true]{border-color:var(--acc);color:var(--hi);background:color-mix(in srgb,var(--acc) 22%,var(--pan))}
+.team{margin-top:26px}
+.team>h3{font-size:26px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.team>h3 small{font:500 15px Inter,sans-serif;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.c{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:600 20px Oswald,Impact,sans-serif;color:#0f1213;background:var(--c);box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.av.u{background:transparent;color:var(--c);border:2px dashed var(--c);box-shadow:none}
+.th .av{background:#2a0603;color:var(--ink);box-shadow:none}
+.c h4{font:600 20px/1.1 Oswald,Impact,sans-serif;margin:2px 0 2px;color:var(--hi)}
+.c .ac{color:var(--mut);font-size:14px;margin:0 0 6px}
+.c p{margin:0 0 6px}
+.c details{margin-top:4px}
+.c summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;min-height:32px;display:flex;align-items:center}
+.seen{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seen span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.seen span.tv{border-style:dashed;color:var(--mut)}
+.seen span.tv::before{content:"TV · "}
+.why{border-left:2px solid var(--acc);padding-left:10px}
+.tag{font-size:12px;font-weight:600;border:1px solid var(--doom);color:var(--doom);border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:2px}
+.th .c{background:#000}
+.st{font:600 12px Inter,sans-serif;border-radius:4px;padding:1px 6px;border:1px solid var(--k);color:var(--k);vertical-align:3px}.also{color:var(--mut);margin:10px 0 0}.vin,.vnot{padding-left:10px;margin:0 0 8px}.vin{border-left:2px solid var(--acc)}.vnot{border-left:2px dashed var(--mut)}.vin b,.vnot b{color:var(--hi)}
+.wa .team>h3{flex-wrap:nowrap;font-size:22px}
+</style>
+<section id="who" class="wrap">
+  <h2>Who's who</h2>
+  <p style="color:var(--mut);margin:8px 0 0">Every name on Marvel's cast list, grouped by team. Each card shows the hero name first, then the character's real name, then the actor. Tap a card for the movies they've been in and why they matter here. Dashed tags are TV shows.</p>
+  <div class="chips" id="tf" role="group" aria-label="Filter by team"></div>
+  <div id="teams"></div>
+  <div id="where" class="wa">
+    <h3 style="font-size:30px;margin-top:40px">What about…?</h3>
+    <p style="color:var(--mut);margin:8px 0 14px;max-width:68ch">The MCU is full of characters who aren't on Doomsday's cast list. Here's where each one stands, and whether they might turn up anyway. <b style="color:#5fb37a">Expected</b> means a scene filmed for Doomsday shows them, <b style="color:#ff9a4d">Teased</b> means hinted at, and <b style="color:var(--mut)">Not announced</b> means no word.</p>
+    <details class="ubu" id="wad"><summary><b>See all <i id="wadn" style="font-style:normal"></i> characters</b><span>Grouped by where they are now</span></summary><div id="wgl"></div></details>
+  </div>
+  <div id="ver" class="wa">
+    <h3 style="font-size:30px;margin-top:40px">Same name, different person</h3>
+    <p style="color:var(--mut);margin:8px 0 14px;max-width:68ch">The multiverse means some characters exist in several versions, sometimes played by different actors and sometimes by the same one. Here's which version is in Doomsday, and which one not to confuse it with.</p>
+    <details class="ubu" id="verd"><summary><b>See all <i id="vn" style="font-style:normal"></i> look-alikes</b><span>Which version is in Doomsday</span></summary><div class="grid" id="vl"></div></details>
+  </div>
+</section>
+
+<style>
+#idx{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,56px)}
+.letter{font:600 28px Oswald,Impact,sans-serif;color:var(--acc);margin:22px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.ix{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:4px 28px}
+.ix div{padding:8px 0;border-bottom:1px solid var(--line)}
+.ix b{color:var(--hi)}
+.ix i{font-style:normal;font-size:12px;color:var(--mut);margin-left:6px}
+</style>
+<section id="idx" class="wrap">
+  <h2>Index A–Z</h2>
+  <p style="color:var(--mut);margin:8px 0 0">People, places, items and terms someone might say on screen. Underlined words in the catch-up, explainers and timeline open these definitions when tapped.</p>
+  <div class="chips" id="xf" role="group" aria-label="Filter index"></div>
+  <div id="ixl"></div>
+</section>
+
+<style>
+#extra{border-top:1px solid var(--line);padding-block:clamp(28px,4vw,56px)}
+.hw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.hw div{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hw h3{font-size:20px}
+.hw .t{color:var(--acc);font-weight:600;font-size:14px;margin:4px 0 6px}
+.hw p{margin:0}
+footer{color:var(--mut);font-size:13px;padding-block:28px 48px;border-top:1px solid var(--line)}
+</style>
+<section id="extra" class="wrap">
+  <h2>If you have 30 minutes</h2>
+  <p style="color:var(--mut);margin:8px 0 0">Optional. Each of these is a few minutes of footage that sets up Doomsday directly.</p>
+  <div class="hw">
+    <div><h3>Avengers Endgame: Encore</h3><p class="t">The new scenes at the end · Disney+</p><p>Loki at Steve and Peggy's door, Doom taking Bruce Banner, and Doom's mask being hammered out in a cave.</p></div>
+    <div><h3>Loki, season 2 finale</h3><p class="t">Last 15 minutes · Disney+</p><p>Why Loki is sitting on a throne at the end of time, holding the multiverse together.</p></div>
+    <div><h3>Thunderbolts*</h3><p class="t">Ending + post-credits</p><p>The team becomes the "New Avengers", argues with Sam over the name, and spots the Fantastic Four's ship arriving.</p></div>
+    <div><h3>The Fantastic Four: First Steps</h3><p class="t">Mid-credits scene</p><p>Doom's first appearance, face hidden, sitting with baby Franklin.</p></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  Last updated Dec 13, 2026, from Marvel's cast list and synopsis, the official trailers (Dec 2025–Nov 2026), Avengers Endgame: Encore and the VisionQuest finale. Character letters stand in for photos. Fan theories are marked <b>Theory</b>; everything else was shown or announced by Marvel. <span class="pdfl">Prefer a file? <a href="https://cheesemochi.github.io/AvengersDoomsdayGuide/doomsday-guide.pdf" style="color:var(--acc)">Download the PDF edition</a>.</span> Unofficial fan project, not affiliated with Marvel or Disney.
+</footer>
+
+<script>
+{
+const TEAMS=[
+ ["doom","The villain","#5fb37a","Doom and what he's collecting"],
+ ["av","Avengers & returning legends","#ff4a3d","Sam's team, plus Steve and Thor"],
+ ["na","New Avengers","#9aa6b8","The ex-Thunderbolts, led by Bucky"],
+ ["wk","Wakanda & Talokan","#b08cff","Black Panther's kingdom and Namor's undersea one"],
+ ["ff","Fantastic Four","#5b9bff","Visitors from Earth-828"],
+ ["xm","X-Men","#ffd23f","From the 2000s X-Men movies' universe"],
+ ["tva","Multiverse & TVA","#ff9a4d","The people who watch over the timelines"]
+];
+const C=[
+ ["doom","Doctor Doom","Victor von Doom","Robert Downey Jr.",
+  "Ruler of Latveria and a genius who mixes science and sorcery. Marvel says he is not a Tony Stark variant.",
+  ["The Fantastic Four: First Steps (mid-credits)","t:VisionQuest (finale)","Avengers Endgame: Encore"],
+  "Says the heroes live \"stolen lives\" and must give them back; he wants to undo the Avengers' Time Heist. Leads Doombots and witches, raises Sentinels, swats Thor aside."],
+ ["av","Captain America (retired)","Steve Rogers","Chris Evans",
+  "The original Cap. Stayed in the 1940s at the end of Endgame to build a life with Peggy, and gave Sam the shield.",
+  ["Captain America: The First Avenger","The Avengers","The Winter Soldier","Civil War","Infinity War","Endgame"],
+  "Has raised a son with Peggy and wants to stay retired. Loki knocks in the Endgame: Encore scene; years later, with the boy a teenager, the Fantastic Four land in the yard. He rides their ship to the present, reunites with Bucky and lifts Mjolnir again."],
+ ["av","Peggy Carter","","Hayley Atwell",
+  "Steve's 1940s love, now his wife, and a founder of S.H.I.E.L.D.",
+  ["The First Avenger","The Winter Soldier","Endgame"],
+  "Her life with Steve, and their son, is what's on the line. Not the same person as Captain Carter (see \"Same name, different person\" below). Theory: Doom's \"stolen lives\" includes theirs."],
+ ["av","Thor","Thor Odinson","Chris Hemsworth",
+  "The God of Thunder and the last original Avenger still fighting. Last seen raising Love, the young girl he adopted in Love and Thunder.",
+  ["Thor 1–4","The Avengers","Age of Ultron","Ragnarok","Infinity War","Endgame"],
+  "Prays to Odin to get home to his daughter. Rallies everyone (\"I don't even know who half of you are\"), hits Doom with Stormbreaker, throws yellow lightning. Theory: that's Odin's power."],
+ ["av","Captain America","Sam Wilson","Anthony Mackie",
+  "The former Falcon who took up Steve's shield.",
+  ["The Winter Soldier","Civil War","Endgame","Captain America: Brave New World","t:The Falcon and the Winter Soldier"],
+  "Rebuilding the Avengers after Brave New World and feuding with Bucky's New Avengers over the name. Squares off with Cyclops."],
+ ["av","Falcon","Joaquín Torres","Danny Ramirez",
+  "Air Force pilot who took over Sam's wings.",
+  ["Captain America: Brave New World","t:The Falcon and the Winter Soldier"],
+  "Part of Sam's Avengers."],
+ ["av","Ant-Man","Scott Lang","Paul Rudd",
+  "Shrinks and grows. He came up with the Time Heist after escaping the Quantum Realm.",
+  ["Ant-Man","Civil War","Ant-Man and the Wasp","Endgame","Quantumania"],
+  "Sticks with Sam's group."],
+ ["av","Cassie Lang","","Kathryn Newton",
+  "Scott's daughter, a teenager with her own shrinking suit. She hasn't taken a hero name yet.",
+  ["Endgame (played by another actor)","Quantumania"],
+  "Fighting alongside her dad."],
+ ["av","Shang-Chi","","Simu Liu",
+  "Martial artist who wields ten magic rings. Wong recruited him at the end of his movie.",
+  ["Shang-Chi and the Legend of the Ten Rings"],
+  "Now an Avenger. Fights Gambit at the X-Mansion."],
+ ["av","Hawkeye","Kate Bishop","Hailee Steinfeld",
+  "Young archer trained by Clint Barton, the original Hawkeye.",
+  ["The Marvels (ending)","t:Hawkeye"],
+  "The latest name added to the cast."],
+ ["na","Winter Soldier (retired)","Bucky Barnes","Sebastian Stan",
+  "Steve's best friend, once a brainwashed assassin, now a congressman leading the New Avengers.",
+  ["The First Avenger","The Winter Soldier","Civil War","Infinity War","Endgame","Thunderbolts*","t:The Falcon and the Winter Soldier"],
+  "Reunites with Steve at Avengers Tower."],
+ ["na","Black Widow","Yelena Belova","Florence Pugh",
+  "Natasha's little sister, raised in the same Red Room spy program. The heart of the Thunderbolts.",
+  ["Black Widow","Thunderbolts*","t:Hawkeye"],
+  "Mystique disguises herself as Yelena in a fight."],
+ ["na","Red Guardian","Alexei Shostakov","David Harbour",
+  "Russia's version of Captain America and Yelena's loud, loving father figure.",
+  ["Black Widow","Thunderbolts*"],
+  "On Bucky's team."],
+ ["na","U.S. Agent","John Walker","Wyatt Russell",
+  "The government's replacement Captain America, who disgraced the shield.",
+  ["Thunderbolts*","t:The Falcon and the Winter Soldier"],
+  "On Bucky's team; seen at the Wakanda confrontation."],
+ ["na","Ghost","Ava Starr","Hannah John-Kamen",
+  "Can phase through walls. She was the villain in Ant-Man and the Wasp.",
+  ["Ant-Man and the Wasp","Thunderbolts*"],
+  "On Bucky's team."],
+ ["na","Sentry","Bob Reynolds","Lewis Pullman",
+  "Has godlike power and a dark side called \"the Void\" that nearly swallowed New York.",
+  ["Thunderbolts*"],
+  "The New Avengers' wild card. Nobody knows how stable he is."],
+ ["wk","Black Panther","Shuri","Letitia Wright",
+  "T'Challa's genius little sister, who became Black Panther after he died.",
+  ["Black Panther","Infinity War","Endgame","Wakanda Forever"],
+  "Brings Wakanda into the fight, uneasily alongside Namor."],
+ ["wk","M'Baku","","Winston Duke",
+  "Leader of the mountain Jabari tribe, who went from rival to Wakanda's protector.",
+  ["Black Panther","Infinity War","Endgame","Wakanda Forever"],
+  "At Shuri's side."],
+ ["wk","Namor","","Tenoch Huerta Mejía",
+  "King of Talokan, a hidden underwater kingdom. Flies with winged ankles. Fought Wakanda, then made a truce.",
+  ["Black Panther: Wakanda Forever"],
+  "Back with his warriors. The trailer hints he may clash with the Invisible Woman."],
+ ["wk","Namora","","Mabel Cadena",
+  "Namor's fierce general.",
+  ["Black Panther: Wakanda Forever"],
+  "With Namor."],
+ ["wk","Attuma","","Alex Livinalli",
+  "Namor's hammerhead-helmeted enforcer.",
+  ["Black Panther: Wakanda Forever"],
+  "With Namor."],
+ ["ff","Mister Fantastic","Reed Richards","Pedro Pascal",
+  "Stretchy super-genius and leader of the Fantastic Four, from a retro-futuristic 1960s Earth (Earth-828).",
+  ["The Fantastic Four: First Steps"],
+  "In the final trailer the Four land in Steve and Peggy's yard, years into their life together, ask if he's Steve Rogers, and fly him to our present. Their ship reached our universe at the end of Thunderbolts*. Not the Reed from Multiverse of Madness (see \"Same name, different person\" below)."],
+ ["ff","Invisible Woman","Sue Storm","Vanessa Kirby",
+  "Turns invisible and makes force fields. Mother of baby Franklin, who brought her back to life.",
+  ["The Fantastic Four: First Steps"],
+  "Doom has his eye on her son."],
+ ["ff","Human Torch","Johnny Storm","Joseph Quinn",
+  "Sue's hot-headed little brother. Bursts into flame and flies.",
+  ["The Fantastic Four: First Steps"],
+  "Hugs Sue in the trailer. Fun fact: Chris Evans played a different Johnny Storm in the 2005 movie (see \"Same name, different person\" below)."],
+ ["ff","The Thing","Ben Grimm","Ebon Moss-Bachrach",
+  "Rock-skinned strongman with a soft heart.",
+  ["The Fantastic Four: First Steps"],
+  "Shown with the Wakandans in the teasers."],
+ ["xm","Professor X","Charles Xavier","Patrick Stewart",
+  "Telepath who founded the X-Men. This is Stewart's final performance; he died in October 2026.",
+  ["X-Men","X2","The Last Stand","Days of Future Past","Logan"],
+  "Hosts much of the action at his school. Not the yellow-chair Xavier from Multiverse of Madness (see \"Same name, different person\" below)."],
+ ["xm","Magneto","Erik Lehnsherr","Ian McKellen",
+  "Controls metal. Xavier's oldest friend and rival.",
+  ["X-Men","X2","The Last Stand","Days of Future Past"],
+  "Seen sitting with Xavier again."],
+ ["xm","Cyclops","Scott Summers","James Marsden",
+  "Fires laser blasts from his eyes. The X-Men's field leader.",
+  ["X-Men","X2","The Last Stand","Days of Future Past"],
+  "Fights Sam, then rallies everyone: \"To me, my X-Men!\""],
+ ["xm","Mystique","Raven Darkhölme","Rebecca Romijn",
+  "Blue shapeshifter, loyal to Magneto.",
+  ["X-Men","X2","The Last Stand"],
+  "Disguises herself as Yelena in a fight."],
+ ["xm","Nightcrawler","Kurt Wagner","Alan Cumming",
+  "Blue, tailed, devout. Teleports in a puff of smoke.",
+  ["X2"],
+  "First time back in 23 years."],
+ ["xm","Beast","Hank McCoy","Kelsey Grammer",
+  "Blue-furred genius scientist.",
+  ["The Last Stand","Days of Future Past","The Marvels (post-credits)"],
+  "In The Marvels he met Monica Rambeau after she got stuck in the X-Men's universe."],
+ ["xm","Gambit","Remy LeBeau","Channing Tatum",
+  "Cajun who charges playing cards with explosive energy. Was stranded in the Void.",
+  ["Deadpool & Wolverine"],
+  "Fights Shang-Chi at the mansion."],
+ ["tva","Loki","","Tom Hiddleston",
+  "Thor's brother, now the God of Stories. This is the 2012 Loki who escaped with the Tesseract during Endgame's heist, not the one who died in Infinity War. His show ends with him on a throne at the end of time, holding every timeline together.",
+  ["Thor","The Avengers","Ragnarok","Infinity War","Endgame","t:Loki seasons 1–2"],
+  "Knocks on Steve and Peggy's door: \"I can help you. Both of you.\" Shown carrying his TVA badge."],
+ ["tva","Mobius","Mobius M. Mobius","Owen Wilson",
+  "Loki's best friend at the TVA, the agency that polices the timelines.",
+  ["t:Loki seasons 1–2","Avengers Endgame: Encore (IMAX scene)"],
+  "Confirmed by Wilson himself, not yet on Marvel's list."]
+];
+const V=[
+ ["Mister Fantastic","Pedro Pascal's Reed, from Earth-828 (First Steps).","Multiverse of Madness had a different Reed (John Krasinski) from Earth-838, a member of the Illuminati whom Wanda killed. The older Fox Fantastic Four movies had their own Reeds too."],
+ ["Human Torch","Joseph Quinn's Johnny, from Earth-828.","Chris Evans, who plays Steve Rogers, played Fox's Johnny Storm in Fantastic Four (2005) and its 2007 sequel, and turned up as that Johnny in Deadpool & Wolverine."],
+ ["Professor X","Patrick Stewart's Xavier from the 2000s X-Men movies' world.","The Xavier in Multiverse of Madness was another Earth-838 Illuminati member, also played by Stewart, in a yellow hover chair. Wanda killed him. James McAvoy played the younger X-Men-world Xavier in First Class and its sequels."],
+ ["Peggy Carter","Steve's wife: the Peggy from our universe's 1940s.","Captain Carter, the shield-carrying Peggy who took the super-soldier serum, is a different-universe Peggy (What If and Multiverse of Madness), also played by Hayley Atwell."],
+ ["Loki","The 2012 Loki who grabbed the Tesseract during the Time Heist, now the God of Stories.","The Loki from the Thor and Avengers movies who grew and changed alongside Thor. Thanos killed him at the start of Infinity War."],
+ ["Captain America","Sam Wilson carries the shield. Steve is the retired original.","John Walker (U.S. Agent) was briefly a government-made Cap in The Falcon and the Winter Soldier."],
+ ["Black Widow","Yelena, Natasha's sister.","Natasha Romanoff, the original Avengers' Black Widow, died getting the Soul Stone in Endgame."],
+ ["Magneto, Mystique & Beast","The older versions from the 2000s X-Men films: McKellen, Romijn and Grammer.","The same world's younger versions were played by Michael Fassbender, Jennifer Lawrence and Nicholas Hoult in First Class through Dark Phoenix."],
+ ["Scarlet Witch","Our universe's Wanda, the one from WandaVision, woken by Doom.","The Earth-838 Wanda in Multiverse of Madness was a mother of two whose life our Wanda tried to take over."],
+ ["Doctor Doom vs. Tony Stark","Victor von Doom, a new character.","Same actor, different person. Marvel says Doom is not a Tony Stark variant. Tony died in Endgame."]
+];
+const IX=[
+ ["Ancient One","Person","The Sorcerer Supreme who trained Doctor Strange. In Endgame she warned Bruce that taking a stone splits off a new branch of reality."],
+ ["Sylvie","Person","A female variant of Loki from the Loki show. She killed He Who Remains, which set the multiverse loose."],
+ ["Valentina","Person","Valentina Allegra de Fontaine, the shady CIA director who assembled the Thunderbolts and rebranded them the New Avengers."],
+ ["Red Hulk","Person","President Thaddeus Ross, who turns into a red Hulk in Brave New World."],
+ ["Silver Surfer","Person","Galactus's herald, who announces that he's coming to eat Earth (First Steps)."],
+ ["Agatha Harkness","Person","A centuries-old witch who tried to steal Wanda's power in WandaVision and starred in Agatha All Along."],
+ ["Billy & Tommy","Person","Wanda and Vision's twin sons, created by her magic in WandaVision. Billy came back in Agatha All Along, Tommy in VisionQuest."],
+ ["Illuminati","Term","A secret council of heroes on Earth-838 in Multiverse of Madness: that world's Reed Richards, Professor X, Captain Carter, Captain Marvel, Black Bolt and Mordo. Wanda killed most of them."],
+ ["Temporal Loom","Item","The TVA's giant machine that wove raw time into timelines. It overloaded in Loki season 2, so Loki replaced it himself."],
+ ["Time-slipping","Term","Loki's power in season 2 to jump between moments in time, which he learned to control."],
+ ["End of Time","Place","A citadel beyond all timelines where the TVA's founder lived. Loki now sits there as the God of Stories."],
+ ["Anchor being","Term","From Deadpool & Wolverine: a person so important to a universe that it slowly dies when they do. Logan was his world's."],
+ ["Pruning","Term","The TVA's word for erasing a branch timeline or a variant."],
+ ["Westview","Place","The New Jersey town Wanda trapped in a sitcom reality in WandaVision."],
+ ["Tony Stark","Person","Iron Man. Died snapping Thanos away in Endgame. Robert Downey Jr. played him, but Doom is a different character."],
+ ["Natasha Romanoff","Person","The original Black Widow and Yelena's sister. She gave her life for the Soul Stone in Endgame."],
+ ["Thanos","Person","The villain who collected the Infinity Stones and snapped away half of all life in Infinity War. Defeated in Endgame."],
+ ["Vision","Person","Android Avenger and Wanda's love. Killed in Infinity War; a version returned in WandaVision and VisionQuest."],
+ ["Wolverine","Person","Logan, the clawed mutant Hugh Jackman played. Died in Logan; another version teamed with Deadpool. Not on the Doomsday cast list."],
+ ["Deadpool","Person","Wade Wilson, the wisecracking mercenary from the Fox movies and Deadpool & Wolverine. Not on the Doomsday cast list."],
+ 
+ ["Clea","Person","Sorceress who told Strange he'd caused an incursion (Multiverse of Madness post-credits)."],
+ ["America Chavez","Person","A teen who can punch holes between universes. Wanda hunted her in Multiverse of Madness."],
+ 
+ ["Monica Rambeau","Person","Captain Marvel's friend with energy powers. Stranded in the X-Men's universe at the end of The Marvels."],
+ ["Fox (20th Century Fox)","Term","The studio that made the X-Men and older Fantastic Four movies, until Disney bought it in 2019."],
+ ["Adamantium","Item","Unbreakable metal (Wolverine's claws), now mined from the giant Celestial corpse in the ocean in Brave New World."],
+ ["Avengers Tower / Watchtower","Place","The old Avengers skyscraper in New York, renamed Watchtower and given to the New Avengers in Thunderbolts*."],
+ ["Battleworld","Term","Comics term: a patchwork planet built from destroyed worlds in the Secret Wars comic. Theory for the next movie."],
+ ["Branch / Variant","Term","A branch is an alternate timeline; a variant is another version of a person, like a different-universe Peggy."],
+ ["Celestials","Term","Giant cosmic beings. One died half-buried in the Indian Ocean (Eternals), creating Celestial Island."],
+ ["Darkhold","Item","Evil spellbook that corrupted Wanda. Every copy was destroyed in Multiverse of Madness."],
+ ["Doombots","Item","Robot duplicates of Doom. Seen flanking him in the trailer."],
+ ["Earth-616","Place","The main MCU universe: Avengers, Wakanda, everything you've watched."],
+ ["Earth-838","Place","The universe Doctor Strange visited in Multiverse of Madness, home of the Illuminati: another Reed Richards, Xavier and Captain Carter. Not the same as any of Doomsday's three worlds."],
+ ["Earth-828","Place","The Fantastic Four's universe, a retro-futuristic 1960s world."],
+ ["X-Men universe (Earth-10005)","Place","Where the 2000s X-Men movies and Deadpool live. The number is the one reported, not said in the movies."],
+ ["Endgame: Encore","Term","The Sept 2026 re-release of Endgame with four new scenes that lead into Doomsday. Now on Disney+."],
+ ["Galactus","Person","Planet-eating giant the Fantastic Four beat in First Steps."],
+ ["God of Stories","Term","Loki's new role: he replaced a machine that weaves timelines and now holds the multiverse together himself."],
+ ["He Who Remains / Kang","Person","The old multiverse villain from Loki and Quantumania. Dropped; Doom is the big bad now."],
+ ["Incursion","Term","Two universes colliding; one or both get destroyed. The whole movie is about stopping one."],
+ ["Infinity Stones","Item","Six gems Thanos used for the Snap. The Avengers borrowed them back from the past in Endgame."],
+ ["Latveria","Place","Doom's small European kingdom, a castle country. Listen for his Latverian accent."],
+ ["Latverian witches","Term","Robed figures walking with Doom in the trailer. Theory: Wanda may be one of them."],
+ ["Mjolnir","Item","Thor's hammer. Only the worthy can lift it. Steve did in Endgame and does again here."],
+ ["Mount Wundagore","Place","Mountain temple where Wanda brought the roof down on herself. Doom found her there."],
+ ["Multiverse","Term","Infinite parallel universes, each with its own versions of people."],
+ ["Multiverse Saga","Term","Marvel's current storyline. Doomsday and Secret Wars are its two-part finale."],
+ ["Mutants","Term","People born with powers (the X-gene). Namor is one too."],
+ ["New Avengers","Term","What the Thunderbolts were rebranded as. Sam's team has the original claim to the name."],
+ ["Odin Force","Term","Theory: the power Thor seems to have inherited from Odin. It would explain his yellow lightning."],
+ ["Quantum Realm","Place","Microscopic dimension the Avengers used to time travel."],
+ ["Sacred Timeline","Term","The single \"official\" timeline the TVA used to protect. Loki let the branches grow instead."],
+ ["Secret Wars","Term","The next movie, Dec 2027. It finishes what Doomsday starts."],
+ ["Sentinels","Item","Giant mutant-hunting robots. Doom raises an army of them."],
+ ["Shield","Item","Captain America's round vibranium shield. Steve gave it to Sam."],
+ ["Snap / Blip","Term","Thanos's Snap erased half of all life; the Blip is the five years until they came back."],
+ ["\"Stolen lives\"","Term","Doom's phrase: lives the heroes built by changing time, which he says must be given back."],
+ ["Stormbreaker","Item","Thor's axe. Doom deflects it with two fingers."],
+ ["Talokan","Place","Namor's hidden underwater kingdom, off Mexico."],
+ ["Tesseract","Item","Blue cube that holds the Space Stone. 2012 Loki escaped with it during the Time Heist."],
+ ["Ten Rings","Item","Shang-Chi's ten magic arm rings."],
+ ["Thunderbolts","Term","A misfit team of antiheroes and ex-assassins assembled by a shady CIA director, Valentina."],
+ ["Time Heist","Term","Endgame's plan to borrow the Infinity Stones from the past. The final trailer says it caused the incursions."],
+ ["\"To me, my X-Men!\"","Term","Cyclops's classic rallying cry from the comics and cartoons."],
+ ["TVA","Term","Time Variance Authority: the agency that monitors the timelines. Loki and Mobius work there."],
+ ["The Void","Place","Two meanings: the dumping ground at the end of time (Loki, Deadpool & Wolverine), and the Sentry's dark side."],
+ ["Vibranium","Item","Wakanda's super-metal. Cap's shield is made of it."],
+ ["Wakanda","Place","Hidden, high-tech African nation. Shuri is its Black Panther."],
+ ["X-Mansion","Place","Xavier's School for Gifted Youngsters, X-Men HQ. Site of the big Avengers vs. X-Men fight in the trailer."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const tm=Object.fromEntries(TEAMS.map(t=>[t[0],t]));
+const ini=c=>(c[2]||c[1]).replace(/\(.*?\)/g,"").replace(/[^A-Za-z ]/g,"").split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("");
+const sub=c=>{const[,h,r,a]=c;const p=[];if(r&&r!=h)p.push(esc(r));if(a)p.push("played by "+esc(a));const s=p.join(" · ");return s?s[0].toUpperCase()+s.slice(1):""};
+const card=(c,open)=>{const[t,n,,,w,s,d]=c;const T=tm[t];
+ return `<article class="c"><div class="av${t=="wild"?" u":""}" style="--c:${T[2]}" aria-hidden="true">${esc(ini(c))}</div><div><h4>${esc(n)}</h4>${sub(c)?`<p class="ac">${sub(c)}</p>`:""}<p>${esc(w)}</p><details${open?" open":""}><summary>Seen in &amp; why it matters</summary><div class="seen">${s.map(x=>x.startsWith("t:")?`<span class="tv">${esc(x.slice(2))}</span>`:`<span>${esc(x)}</span>`).join("")}</div><p class="why">${esc(d).replace("Theory:",'<span class="tag">Theory</span>')}</p></details></div></article>`};
+const VC=["#5b9bff","#5b9bff","#ffd23f","#ff4a3d","#ff9a4d","#ff4a3d","#9aa6b8","#ffd23f","#a3a9a6","#5fb37a"],VI=["MF","HT","PX","PC","L","CA","BW","X","SW","DD"];
+const vcard=v=>{const i=V.indexOf(v);return `<article class="c"><div class="av" style="--c:${VC[i]}" aria-hidden="true">${VI[i]}</div><div><h4>${esc(v[0])}</h4><p class="vin"><b>In Doomsday:</b> ${esc(v[1])}</p><p class="vnot"><b>Don't confuse with:</b> ${esc(v[2])}</p></div></article>`};
+document.getElementById("vl").innerHTML=V.map(vcard).join("");document.getElementById("vn").textContent=V.length;
+let team="all",xt="All";
+const tf=document.getElementById("tf"),teams=document.getElementById("teams");
+const drawTeams=()=>{
+ tf.innerHTML=[["all","Everyone"],...TEAMS.map(t=>[t[0],t[1]])].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==team}">${esc(l)}</button>`).join("");
+ teams.innerHTML=TEAMS.filter(t=>team=="all"||t[0]==team).map(T=>`<div class="team"><h3><span style="color:${T[2]}">●</span> ${esc(T[1])} <small>${esc(T[3])}</small></h3><div class="grid">${C.filter(c=>c[0]==T[0]).map(c=>card(c)).join("")}</div></div>`).join("");
+};
+tf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;team=b.dataset.k;drawTeams()});
+const xf=document.getElementById("xf"),ixl=document.getElementById("ixl");
+const key=s=>s.replace(/^["\W]+/,"").toUpperCase();
+const row=x=>`<div><b>${esc(x[0])}</b><i>${esc(x[1])}</i><br>${esc(x[2])}</div>`;
+const drawIx=()=>{
+ xf.innerHTML=[["All","Everything"],["Person","People"],["Place","Places"],["Item","Items"],["Term","Terms"]].map(([k,l])=>`<button data-k="${k}" aria-pressed="${k==xt}">${l}</button>`).join("");
+ const list=IX.filter(x=>xt=="All"||x[1]==xt).sort((a,b)=>key(a[0]).localeCompare(key(b[0])));
+ const g={};list.forEach(x=>{const L=key(x[0])[0];(g[L]=g[L]||[]).push(x)});
+ ixl.innerHTML=Object.keys(g).map(L=>`<div class="letter">${L}</div><div class="ix">${g[L].map(row).join("")}</div>`).join("");
+};
+xf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;xt=b.dataset.k;drawIx()});
+const q=document.getElementById("q"),res=document.getElementById("res");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+q.addEventListener("input",()=>{
+ const v=norm(q.value.trim());
+ if(v.length<2){res.className="";res.innerHTML="";return}
+ const cs=C.filter(c=>norm([c[1],c[2],c[3],tm[c[0]][1]].join(" ")).includes(v));
+ const vs=V.filter(x=>norm(x.join(" ")).includes(v));
+ const es=EXS.filter(x=>norm(x[2]).includes(v));
+ const ws=WA.filter(x=>norm([x[1],x[2],x[3],x[5],x[6]].join(" ")).includes(v));
+ const cs2=cs.length?cs:C.filter(c=>norm(c[4]+" "+c[6]).includes(v));
+ const xs=IX.filter(x=>norm(x[0]+" "+x[2]).includes(v));
+ res.className="on";
+ const N=cs2.length+xs.length+vs.length+es.length+ws.length;
+ res.innerHTML=N?`<div class="cnt">${N} match${N==1?"":"es"}</div>${cs2.length?`<div class="grid">${cs2.slice(0,6).map(c=>card(c,true)).join("")}</div>`:""}${es.length?`<p style="margin:0 0 10px">Explainers: ${es.slice(0,4).map(x=>`<a href="#${x[0]}" data-ex="${x[0]}" style="color:var(--acc)">${esc(x[1])}</a>`).join(" · ")}</p>`:""}${ws.length?`<div class="grid" style="margin-bottom:10px">${ws.slice(0,4).map(w=>wcard(w,true)).join("")}</div>`:""}${vs.length?`<div class="grid" style="margin-top:10px">${vs.slice(0,4).map(vcard).join("")}</div>`:""}${xs.length?`<div class="ix" style="margin-top:10px">${xs.slice(0,8).map(row).join("")}</div>`:""}`:`<div class="cnt">Nothing for “${esc(q.value)}”. Try part of a name, like “cap” or “witch”.</div>`;
+});
+const thb=document.getElementById("thb"),root=document.documentElement;
+const setTh=on=>{root.classList.toggle("th",on);thb.setAttribute("aria-pressed",on);thb.textContent=on?"Normal mode":"Theater mode";try{localStorage.setItem("dd-th",on?"1":"0")}catch(e){}};
+thb.addEventListener("click",()=>setTh(!root.classList.contains("th")));
+try{if(localStorage.getItem("dd-th")=="1")setTh(true)}catch(e){}
+const LN={sp:["Steve & Peggy's life","#ff8fb1"],tva:["TVA / End of Time","#ff9a4d"],"616":["Earth-616 (our MCU)","#ff4a3d"],x:["X-Men world","#ffd23f"],"828":["Earth-828 (Fantastic Four)","#5b9bff"]};
+const NOW=[["616","~2028","Our world","Doomsday starts 14 months after Thunderbolts*"],["828","1960s","Fantastic Four","Their calendar is about 60 years behind ours"],["x","?","X-Men world","Never stated, and their history is tangled"],["sp","~1960s","Steve & Peggy","When the Four land in their yard (estimate)"],["tva","∞","TVA","Outside time entirely"]];
+const LANES=[
+ ["sp","Steve's life after Endgame. Whether it's our universe's past, a branch or somewhere else entirely is one of the movie's big questions. Years are estimates.",[
+  ["Late 1940s","Back to Peggy","After returning the Infinity Stones, Steve goes to Peggy's door and stays. The final trailer re-shoots this moment.",[["616","from 2023"]]],
+  ["Soon after","Loki knocks","\"I can help you. Both of you.\" (Endgame: Encore). Theory: he offers them a hidden new life, possibly on Earth-828.",[["tva","Loki"]]],
+  ["1950s (est.)","A son","The first teaser ends on Steve holding a baby."],
+  ["1960s (est.)","The Four arrive","The son is a teenager and Steve still looks young. Mid-conversation about telling the boy his dad was Captain America, the Fantastic Four land in the yard.",[["828","Fantastic Four"]],"big"],
+  ["Then","Steve leaves for 2028","He rides the Four's ship to the New Avengers' tower and reunites with Bucky.",[["616","→ Earth-616, ~2028"]]],
+  ["Endgame's version","And old Steve?","Endgame showed an elderly Steve handing Sam the shield in 2023. How that fits with a young Steve being pulled out mid-life is unanswered.",0,"th2"]
+ ]],
+ ["616","Each date is the in-story year from Marvel's official timeline.",[
+  ["1943–45","Captain America: The First Avenger","Steve becomes Cap, falls for Peggy and is frozen in ice."],
+  ["Late 1940s","Steve leaves for Peggy","After returning the stones, Steve goes back to Peggy and stays. That life has its own column.",[["sp","Steve & Peggy's life"]]],
+  ["2012","The Avengers","Battle of New York. Loki and the Tesseract, the moment the Time Heist later revisits."],
+  ["2018","Avengers: Infinity War","Thanos snaps away half of all life. The original Loki dies."],
+  ["2023","Avengers: Endgame","The Time Heist visits 1970, 2012, 2013 and 2014. 2012 Loki escapes with the Tesseract. Tony dies; old Steve hands Sam the shield.",[["tva","2012 Loki → TVA"]],"big"],
+  ["2023","WandaVision (TV)","Wanda becomes the Scarlet Witch."],
+  ["2024","Shang-Chi · No Way Home · Multiverse of Madness","Other universes start bleeding in, incursions get explained, and Wanda is buried under Mount Wundagore."],
+  ["~2025","Black Panther: Wakanda Forever","Shuri becomes Black Panther and makes a truce with Namor."],
+  ["~2026","The Marvels","Monica Rambeau falls through a tear into the X-Men's universe.",[["x","Monica → X-Men world"]]],
+  ["2026–27","Captain America: Brave New World","Sam is asked to rebuild the Avengers."],
+  ["2027","Thunderbolts*","Bucky's team becomes the New Avengers."],
+  ["2028","Spider-Man: Brand New Day · VisionQuest","Hulk relapses; Doom wakes the Scarlet Witch; Doom takes Bruce Banner (Endgame: Encore)."],
+  ["~2028–29","Avengers: Doomsday begins","Fourteen months after Thunderbolts*, the Fantastic Four's ship arrives. In the final trailer, Steve steps off it at the New Avengers' tower.",[["828","Fantastic Four arrive"],["sp","Steve arrives"]],"big"]
+ ]],
+ ["tva","The TVA sits at the End of Time, outside every calendar. Listed in story order.",[
+  ["After 2012","Loki is arrested","The TVA catches 2012 Loki right after he escapes with the Tesseract. (Loki season 1)"],
+  ["End of Time","The multiverse is born","Sylvie kills He Who Remains, and the timeline branches in every direction. (Loki season 1)"],
+  ["End of Time","Loki becomes the God of Stories","He takes the Temporal Loom's place and holds every branch together. (Loki season 2)"],
+  ["Later","Deadpool & Wolverine","A rogue TVA agent tries to speed up the death of Deadpool's universe.",[["x","Deadpool's world"]]],
+  ["Later","The multiverse starts collapsing","The TVA watches two Earths collide and fire on each other, then more worlds fall. (Endgame: Encore, IMAX)"],
+  ["Doomsday","Loki at Steve's door","The God of Stories can step into any moment, including Steve and Peggy's 1940s.",[["616","Steve & Peggy"]],"big"]
+ ]],
+ ["828","A retro-futuristic 1960s world. The movie never names the year; the director has pointed to about 1965.",[
+  ["Four years before","Powers","A space flight through a cosmic storm gives Reed, Sue, Johnny and Ben their powers."],
+  ["1960s","The Fantastic Four: First Steps","Galactus comes for Earth; Franklin is born; Sue dies and Franklin brings her back."],
+  ["Four years later","Doom visits","Sue finds toddler Franklin sitting with Doom (mid-credits scene)."],
+  ["Doomsday","They find Steve","The Four land in Steve and Peggy's yard and ask, \"Are you Steve Rogers?\" (final trailer).",[["sp","Steve & Peggy's yard"]]],
+  ["Then","They cross over","Their ship reaches our universe's present, seen in Thunderbolts*' post-credits scene.",[["616","→ Earth-616, ~2028"]],"big"],
+  ["Theory","Steve's home is here?","Steve's son is a teenager when the Four arrive, which puts it in roughly the 1960s, the Four's own era. Many fans think Loki hid Steve and Peggy on Earth-828. Unconfirmed.",0,"th2"]
+ ]],
+ ["x","The 2000s X-Men movies' world, which Deadpool & Wolverine connected to Deadpool's (Earth-10005). Which branch Doomsday's X-Men come from isn't confirmed.",[
+  ["1962","X-Men: First Class","Young Xavier and Magneto (James McAvoy and Michael Fassbender)."],
+  ["Early 2000s","X-Men · X2 · The Last Stand","The original cast's trilogy. Cyclops and Xavier die in The Last Stand."],
+  ["1973 → 2023","X-Men: Days of Future Past","Wolverine travels back and rewrites history. In the new 2023, Xavier, Cyclops and Jean are alive and the school is thriving."],
+  ["2029","Logan","A grim future where Xavier dies. Deadpool & Wolverine treats it as the past of Deadpool's world, which is why this timeline is so tangled."],
+  ["~2026 (our time)","The Marvels, post-credits","Monica Rambeau wakes up here, cared for by Beast.",[["616","from Earth-616"]]],
+  ["Doomsday","The Avengers at the X-Mansion","Xavier is alive and the school is open, closest to Days of Future Past's happy ending. Its universe is on the collision course.",[["616","Avengers arrive"]],"big"]
+ ]]
+];
+document.getElementById("now").innerHTML=NOW.map(([k,y,l,s])=>`<div style="--c:${LN[k][1]}"><b>${esc(y)}</b><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join("");
+document.getElementById("tll").innerHTML=LANES.map(([k,note,evs])=>`<div class="lane" style="--c:${LN[k][1]}"><h3>${esc(LN[k][0])}</h3><p>${esc(note)}</p>${evs.map(([w,t,d,xs,f])=>`<div class="ev ${f||""}"><span class="w">${esc(w)}</span><strong>${esc(t)}</strong><p>${esc(d)}</p>${(xs||[]).map(([xk,xl])=>`<span class="xo" style="--xc:${LN[xk][1]}">↔ ${esc(xl)}</span>`).join(" ")}</div>`).join("")}</div>`).join("");
+const ML={tva:["TVA · outside time","#ff9a4d"],"616":["Earth-616 · our MCU","#ff4a3d"],sp:["Steve & Peggy's life · branch?","#ff8fb1"],"828":["Earth-828 · Fantastic Four","#5b9bff"],x:["X-Men world","#ffd23f"],xo:["","#ffd23f"],xn:["","#ffd23f"]};
+const MY={tva:56,"616":106,sp:156,"828":206,x:258,xo:242,xn:274};
+const MH=300;
+const ME=[
+ ["616",1943,"Steve meets Peggy",1,"b"],
+ ["x",1962,"First Class",2,"a"],["xo",2003,"X-Men trilogy",2,"a"],["xo",2023,"Dark 2023",2,"a","",1],
+ ["x",1973,"History rewritten",3,"b","b"],["xn",2023,"Happy 2023",3,"b","",1],
+ ["828",1961,"",4],["828",1964,"First Steps",4,"a"],["828",1968,"",4],
+ ["616",2012,"Avengers",5,"a"],["616",2018,"The Snap",5,"b"],
+ ["616",2023,"Endgame",6,"a","",1],["616",2012,"Loki escapes",6,"b","b"],["tva",2012,"Loki arrested",6,"a"],
+ ["tva",2019,"Multiverse born",7,"b","b"],["tva",2021,"",7],
+ ["sp",1949,"Back to Peggy",8,"b","b",0],
+ ["tva",1950,"",9],["sp",1950,"Loki knocks",9,"a"],
+ ["sp",1953,"Son born",10,"b"],["sp",1966,"Teenager",10,"b"],
+ ["616",2024,"Multiverse cracks",11,"a","",1],["616",2026,"",11],["xn",2026,"Monica arrives",11,"b","",1],
+ ["tva",2024.5,"Deadpool & Wolverine",12,"a","",1],["xn",2024.5,"",12],
+ ["616",2027,"Two Avengers teams",13,"b","",1],
+ ["616",2028,"Doom moves",14,"a","",1],["tva",2027.5,"Worlds collide",14,"b","",1],
+ ["sp",1968.5,"The Four arrive",15,"a"],["828",1968.5,"Same world? (theory)",15,"b","t"],
+ ["616",2028.6,"Doomsday",16,"a","",1],["xn",2028.6,"X-Mansion",16,"b","",1]
+];
+const MA=[["616",2012,"tva",2012,6],["616",2023,"sp",1949,8],["sp",2023,"616",2023,8],["tva",1950,"sp",1950,9],["616",2026,"xn",2026,11],["tva",2024.5,"xn",2024.5,12],["828",1968.5,"sp",1968.5,15,1],["sp",1968.5,"616",2028.4,16],["828",1968.8,"616",2028.4,16],["616",2028.6,"xn",2028.6,16]];
+const MS=[
+ ["1943–45 · Earth-616","Steve becomes Captain America, falls for Peggy, then is frozen in ice for almost 70 years."],
+ ["X-Men world, original timeline","Young Xavier and Magneto in 1962, the X-Men trilogy in the early 2000s, and a dark 2023 where Sentinel robots have nearly wiped out mutants."],
+ ["Branch point · 1973","In Days of Future Past, Wolverine travels back to 1973 and rewrites history. The dark future is erased; the new 2023 has Xavier, Cyclops and Jean alive. Logan (2029) is a grim possible future that Deadpool & Wolverine ties to Deadpool's world."],
+ ["1960s · Earth-828","Four years after their space flight gave them powers, the Fantastic Four beat Galactus and baby Franklin is born (First Steps). About four years later, Doom visits toddler Franklin."],
+ ["2012 and 2018 · Earth-616","The Avengers form in the Battle of New York. Six years later, Thanos snaps away half of all life."],
+ ["Branch point · 2023 Time Heist","The Avengers borrow the Infinity Stones from the past. In 2012 the heist goes wrong and Loki escapes with the Tesseract, splitting off a branch; the TVA arrests him."],
+ ["TVA · outside time","Loki's show: He Who Remains dies, every timeline starts branching, and Loki becomes the God of Stories holding them together."],
+ ["Branch point? · Steve's new life","Steve returns the stones, then goes back to Peggy in the late 1940s and stays. An old Steve hands Sam the shield in 2023. Whether this life is in our past or a separate branch is debated, so it gets its own lane."],
+ ["Loki at the door","In the new Endgame: Encore ending, Loki knocks: \"I can help you. Both of you.\" Theory: he offers them a hidden new life on Earth-828."],
+ ["Raising a son","The first teaser shows Steve holding a baby. In the final trailer their son is a teenager and Steve still looks young, so this stretch of their life runs from the 1950s into the 1960s (estimated)."],
+ ["2024–2026 · the multiverse cracks","No Way Home and Multiverse of Madness show universes bleeding together and explain incursions. In The Marvels, Monica Rambeau falls into the X-Men's world."],
+ ["The TVA meets the X-Men world","In Deadpool & Wolverine, a rogue TVA agent tries to speed up the death of Deadpool's universe, connected to the old X-Men films."],
+ ["2027 · two Avengers teams","Brave New World asks Sam to rebuild the Avengers; Thunderbolts* creates Bucky's New Avengers."],
+ ["2028 · Doom makes his moves","Spider-Man: Brand New Day, VisionQuest and Endgame: Encore: Doom wakes the Scarlet Witch and takes Bruce Banner, while the TVA watches worlds start to collide."],
+ ["The Four arrive at Steve's house","In the final trailer they land in Steve and Peggy's yard while their son is a teenager, so roughly the 1960s of Steve's life. That matches the Four's own era, which is why many fans think Steve's home is on Earth-828."],
+ ["Doomsday · ~2028","Steve rides the Four's ship to the New Avengers' tower in our present. The ship we saw arrive in Thunderbolts*' post-credits scene may be that trip. Then the Avengers end up at the X-Mansion as three universes collide."]
+];
+const msvg=document.getElementById("msvg"),mcap=document.getElementById("mcap"),mctr=document.getElementById("mctr"),mplay=document.getElementById("mplay");
+let mcur=1,mtimer=null;
+const XS=[[1940,0],[1970,.4],[2000,.52],[2012,.62],[2030,1]];
+const drawMap=()=>{
+ const W=msvg.clientWidth||360,p=14,iw=W-2*p;
+ const X=y=>{for(let i=1;i<XS.length;i++){const[a,fa]=XS[i-1],[b,fb]=XS[i];if(y<=b)return p+iw*(fa+(fb-fa)*(y-a)/(b-a))}return p+iw};
+ msvg.setAttribute("viewBox",`0 0 ${W} ${MH}`);msvg.setAttribute("height",MH);
+ let s="";
+ [1940,1950,1960,1970,2000,2012,2023].forEach(y=>{s+=`<line x1="${X(y)}" x2="${X(y)}" y1="22" y2="${MH-6}" stroke="var(--line)"/><text x="${X(y)}" y="14" text-anchor="middle" class="tk">${y}</text>`});
+ s+=`<line x1="${p}" x2="${W-p}" y1="${MY.tva}" y2="${MY.tva}" stroke="${ML.tva[1]}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" opacity=".7"/>`;
+ s+=`<line x1="${p}" x2="${W-p}" y1="${MY[616]}" y2="${MY[616]}" stroke="${ML[616][1]}" stroke-width="3" opacity=".7"/>`;
+ s+=`<line x1="${X(1949)}" x2="${X(2023)}" y1="${MY.sp}" y2="${MY.sp}" stroke="${ML.sp[1]}" stroke-width="3" opacity=".7"/>`;
+ s+=`<line x1="${p}" x2="${W-p}" y1="${MY[828]}" y2="${MY[828]}" stroke="${ML[828][1]}" stroke-width="3" opacity=".35"/><line x1="${X(1958)}" x2="${X(1971)}" y1="${MY[828]}" y2="${MY[828]}" stroke="${ML[828][1]}" stroke-width="3"/>`;
+ const b=X(1973),c=X(1977);
+ s+=`<path d="M${p} ${MY.x}H${b}" stroke="${ML.x[1]}" stroke-width="3" fill="none" opacity=".7"/><path d="M${b} ${MY.x}C${(b+c)/2} ${MY.x},${(b+c)/2} ${MY.xo},${c} ${MY.xo}H${X(2023)}" stroke="${ML.x[1]}" stroke-width="3" fill="none" opacity=".3" stroke-dasharray="5 4"/><path d="M${b} ${MY.x}C${(b+c)/2} ${MY.x},${(b+c)/2} ${MY.xn},${c} ${MY.xn}H${W-p}" stroke="${ML.x[1]}" stroke-width="3" fill="none" opacity=".7"/>`;
+ s+=`<text x="${X(2023)+11}" y="${MY.xo+4}" class="ln" fill="var(--mut)">erased</text>`;
+ ["tva","616","sp","828","x"].forEach(k=>{const lx=k=="sp"?X(1974):p;s+=`<text x="${lx}" y="${MY[k]-9}" class="ln" fill="${ML[k][1]}">${esc(ML[k][0])}</text>`});
+ MA.forEach(([l1,y1,l2,y2,st,d],i)=>{const x1=X(y1),x2=X(y2),a=MY[l1],z=MY[l2],m=(a+z)/2;s+=`<path class="arc" data-s="${st}" d="M${x1} ${a}C${x1} ${m},${x2} ${m},${x2} ${z}" stroke="var(--hi)" stroke-width="2" fill="none"${d?' stroke-dasharray="4 4" data-d="1"':""}/>`});
+ ME.forEach(([l,y,lab,st,pos,k,end])=>{const x=X(y),yy=MY[l],c=ML[l][1];let mk=k=="b"?`<rect x="${x-7}" y="${yy-7}" width="14" height="14" transform="rotate(45 ${x} ${yy})" fill="var(--bg)" stroke="var(--hi)" stroke-width="2.5"/>`:k=="t"?`<circle cx="${x}" cy="${yy}" r="6" fill="var(--bg)" stroke="${c}" stroke-width="2.5" stroke-dasharray="3 2"/>`:`<circle cx="${x}" cy="${yy}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`;
+  const anc=end?"end":x<W*.3?"start":"middle",tx=end?x+6:anc=="start"?x-6:x,ty=pos=="b"?yy+20:yy-11;
+  s+=`<g class="ev2" data-s="${st}"><circle class="ring" cx="${x}" cy="${yy}" r="12" fill="none" stroke="var(--hi)" stroke-width="1.5"/>${mk}${lab?`<text class="lab" x="${tx}" y="${ty}" text-anchor="${anc}">${esc(lab)}</text>`:""}</g>`});
+ msvg.innerHTML=s;
+ msvg.querySelectorAll(".arc").forEach(a=>{if(!a.dataset.d){const L=a.getTotalLength();a.style.strokeDasharray=L;a.style.strokeDashoffset=L;a.dataset.l=L}});
+ setStep(mcur,true);
+};
+const setStep=(n,inst)=>{mcur=Math.max(1,Math.min(MS.length+1,n));const all=mcur>MS.length;
+ msvg.querySelectorAll("[data-s]").forEach(el=>{const st=+el.dataset.s,on=all||st<=mcur,now=!all&&st==mcur;el.classList.toggle("on",on);el.classList.toggle("now",now);if(el.dataset.l){if(inst)el.style.transition="none";el.style.strokeDashoffset=on?0:el.dataset.l;if(inst){el.getBoundingClientRect();el.style.transition=""}}});
+ const c=all?["Everything at once","All four universes and Steve and Peggy's life side by side. Diamonds are branch points; dashed lines and hollow dots are theories."]:MS[mcur-1];
+ mcap.innerHTML=`<b>${esc(c[0])}</b><p>${esc(c[1])}</p>`;mctr.textContent=all?"All":`${mcur} / ${MS.length}`;
+ document.getElementById("mall").setAttribute("aria-pressed",all)};
+const stopM=()=>{clearInterval(mtimer);mtimer=null;mplay.textContent="Play";mplay.setAttribute("aria-pressed","false")};
+const playM=()=>{if(mcur>MS.length)setStep(1);mplay.textContent="Pause";mplay.setAttribute("aria-pressed","true");mtimer=setInterval(()=>{if(mcur>=MS.length){stopM();return}setStep(mcur+1)},4200)};
+mplay.addEventListener("click",()=>mtimer?stopM():playM());
+document.getElementById("mprev").addEventListener("click",()=>{stopM();setStep(mcur>MS.length?MS.length:mcur-1)});
+document.getElementById("mnext").addEventListener("click",()=>{stopM();setStep(mcur+1)});
+document.getElementById("mall").addEventListener("click",()=>{stopM();setStep(mcur>MS.length?1:MS.length+1)});
+document.getElementById("map").addEventListener("keydown",e=>{if(e.key=="ArrowRight"){stopM();setStep(mcur+1)}if(e.key=="ArrowLeft"){stopM();setStep(mcur-1)}});
+const mro=new ResizeObserver(()=>drawMap());mro.observe(msvg);
+const RM=!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+if(!RM&&"IntersectionObserver" in window){const mio=new IntersectionObserver(es=>{if(es[0].isIntersecting){mio.disconnect();if(mcur==1&&!mtimer)playM()}},{threshold:.6});mio.observe(msvg)}
+const WT={e:["Expected","#5fb37a"],t:["Teased","#ff9a4d"],n:["Not announced","#a3a9a6"],g:["Gone","#a3a9a6"]};
+const WG=[["Captured or hunted by Doom","#5fb37a"],["Off-world or off the map","#7fd4ff"],["Retired, gone or passed the torch","#c9b8a3"],["The next generation","#ff6fae"],["Stuck in other universes","#ffd23f"]];
+const WA=[
+ [0,"Doctor Strange","Stephen Strange","Benedict Cumberbatch","e","Sorcerer whose spells and travels cracked the multiverse open.","Left with Clea at the end of Multiverse of Madness to fix an incursion. In a scene added to Brand New Day's re-release, filmed by the Doomsday directors, he bursts out of a mirror at the Sanctum, tells Wong the multiverse is collapsing, and warns that Doom is capturing anyone capable of stopping him.",["Doctor Strange","Infinity War","Endgame","No Way Home","Multiverse of Madness","Spider-Man: Brand New Day (re-release scene)"]],
+ [0,"Wong","","Benedict Wong","e","Sorcerer Supreme and Strange's friend. He recruited Shang-Chi.","He's the one Strange runs to in the Brand New Day re-release scene.",["Doctor Strange","Infinity War","Endgame","Shang-Chi","No Way Home","Multiverse of Madness","Spider-Man: Brand New Day (re-release scene)"]],
+ [0,"Captain Marvel","Carol Danvers","Brie Larson","t","Probably Earth's most powerful hero.","Strange's warning scene points to her being one of the heroes Doom has captured.",["Captain Marvel","Endgame","The Marvels"]],
+ [0,"Hulk","Bruce Banner","Mark Ruffalo","t","Genius scientist who turns into the Hulk. Spent years as a calm, merged \"Smart Hulk.\"","Lost control in Spider-Man: Brand New Day, locked himself away, and was taken by Doom in Endgame: Encore's new scene.",["The Avengers","Ragnarok","Infinity War","Endgame","Spider-Man: Brand New Day","Avengers Endgame: Encore"]],
+ [0,"Scarlet Witch","Wanda Maximoff","Elizabeth Olsen","t","Reality-bending witch, one of the most powerful beings in the MCU.","Seemed to die under Mount Wundagore in Multiverse of Madness. VisionQuest's finale shows Doom digging her out and waking her: \"Your power will be mine.\"",["Age of Ultron","Civil War","Infinity War","Endgame","Multiverse of Madness","t:WandaVision","t:VisionQuest"]],
+ [0,"Franklin Richards","","","t","Sue and Reed's son, who has cosmic powers. As a baby he brought his mother back to life.","Doom sat with him in First Steps' mid-credits scene. Theory: Doom wants his power.",["The Fantastic Four: First Steps"]],
+ [1,"Guardians of the Galaxy","","","n","A ragtag team of space outlaws turned heroes.","The team broke up at the end of Vol. 3. Star-Lord went home to Earth to live with his grandfather (\"The Legendary Star-Lord will return\"). Rocket now captains a new team with Groot, Kraglin, Cosmo, Adam Warlock and Phyla. Nebula and Drax stayed to run Knowhere, Mantis set off on her own, and the 2014 Gamora went back to the Ravagers.",["Guardians of the Galaxy 1–3","Infinity War","Endgame"],"GG"],
+ [1,"Spider-Man","Peter Parker","Tom Holland","n","The hero the whole world forgot, thanks to No Way Home's spell.","Brand New Day ends with Ned's Spidey-tracker app locating Peter somewhere off Earth, in space. Why is a mystery.",["Civil War","Homecoming","Infinity War","Endgame","Far From Home","No Way Home","Spider-Man: Brand New Day"]],
+ [1,"The Eternals","","","n","Ancient immortals sent to protect Earth.","At the end of their movie the Celestial Arishem took Sersi, Kingo and Phastos away to be judged, while Thena, Druig and Makkari met Thanos's brother Eros in space. The giant Celestial they stopped is frozen in the ocean: Brave New World's Celestial Island.",["Eternals"],"ET"],
+ [1,"Nick Fury","","Samuel L. Jackson","n","Former S.H.I.E.L.D. director who first assembled the Avengers.","Runs S.A.B.E.R., a space station guarding Earth, after the events of Secret Invasion.",["The Avengers","Captain Marvel","The Marvels","t:Secret Invasion"]],
+ [2,"Iron Man","Tony Stark","Robert Downey Jr.","g","Genius billionaire and founding Avenger.","Died snapping Thanos away in Endgame. Downey is back as a different character: Doom.",["Iron Man 1–3","The Avengers","Civil War","Infinity War","Endgame"]],
+ [2,"Black Widow (original)","Natasha Romanoff","Scarlett Johansson","g","Spy, founding Avenger and Yelena's sister.","Gave her life for the Soul Stone in Endgame. Yelena carries on.",["The Avengers","The Winter Soldier","Civil War","Infinity War","Endgame","Black Widow"]],
+ [2,"Hawkeye (original)","Clint Barton","Jeremy Renner","n","Archer and founding Avenger.","Retired and passed the name to Kate Bishop, who is in Doomsday.",["The Avengers","Civil War","Endgame","t:Hawkeye"]],
+ [2,"Vision","","Paul Bettany","n","Android Avenger and Wanda's love.","Rebuilt after Infinity War. His show, VisionQuest, follows him reconnecting with his son Tommy; its finale is where Doom wakes Wanda.",["Age of Ultron","Civil War","Infinity War","t:WandaVision","t:VisionQuest"]],
+ [3,"Ms. Marvel","Kamala Khan","Iman Vellani","n","Teenage hero who turned out to be a mutant.","The Marvels ends with her recruiting Kate Bishop for a team of young heroes, with Cassie Lang next on her list.",["The Marvels","t:Ms. Marvel"]],
+ [3,"Ironheart","Riri Williams","Dominique Thorne","n","Teen genius who builds her own Iron Man-style suit.","Last seen in her own show. No word on Doomsday.",["Wakanda Forever","t:Ironheart"]],
+ [4,"Monica Rambeau","","Teyonah Parris","n","Captain Marvel's friend, with energy powers.","Fell into the X-Men's universe at the end of The Marvels, where Beast took care of her.",["The Marvels","t:WandaVision"]],
+ [4,"Deadpool & Wolverine","Wade Wilson & Logan","Ryan Reynolds & Hugh Jackman","n","A wisecracking mercenary and the clawed mutant, from the Fox films.","Living in Deadpool's universe after their movie. Not on the cast list, though rumors swirl.",["Deadpool","Deadpool 2","Logan","Deadpool & Wolverine"],"DW"]
+];
+const WALSO={2:"Also not announced: War Machine, the Wasp, Valkyrie, She-Hulk, Okoye, Daredevil and Moon Knight."};
+const wcard=(w,open)=>{const[g,n,r,a,t,who,st,seen,ii]=w;const s=[];if(r&&r!=n)s.push(esc(r));if(a)s.push("played by "+esc(a));let sl=s.join(" · ");if(sl)sl=sl[0].toUpperCase()+sl.slice(1);
+ return `<article class="c"><div class="av u" style="--c:${WG[g][1]}" aria-hidden="true">${esc(ii||ini([0,n,r]))}</div><div><h4>${esc(n)} <span class="st" style="--k:${WT[t][1]}">${WT[t][0]}</span></h4>${sl?`<p class="ac">${sl}</p>`:""}<p class="wst">${esc(st).replace("Theory:",'<span class="tag">Theory</span>')}</p><details${open?" open":""}><summary>Who they are &amp; where you've seen them</summary><p>${esc(who)}</p><div class="seen">${seen.map(x=>x.startsWith("t:")?`<span class="tv">${esc(x.slice(2))}</span>`:`<span>${esc(x)}</span>`).join("")}</div></details></div></article>`};
+document.getElementById("wgl").innerHTML=WG.map(([gn,gc],gi)=>`<div class="team"><h3><span style="color:${gc}">●</span> ${esc(gn)}</h3><div class="grid">${WA.filter(w=>w[0]==gi).map(w=>wcard(w)).join("")}</div>${WALSO[gi]?`<p class="also">${esc(WALSO[gi])}</p>`:""}</div>`).join("");
+document.getElementById("wadn").textContent=WA.length;
+const EXS=[...document.querySelectorAll("#exl details")].map(d=>[d.id,d.querySelector("summary b").textContent,d.textContent]);
+res.addEventListener("click",e=>{const a=e.target.closest("a[data-ex]");if(!a)return;const d=document.getElementById(a.dataset.ex);d.open=true});
+drawTeams();drawIx();
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#ex-"],a[href="#where"],a[href="#ver"]');if(a){const id=a.getAttribute("href").slice(1);const d=document.getElementById(id=="where"?"wad":id=="ver"?"verd":id);if(d)d.open=true}});
+const HOV=!!window.matchMedia?.("(hover:hover)").matches;
+const ALI={"Branch / Variant":["branch","branches","variant","variants"],"Snap / Blip":["the Snap","Snap","Blip"],"Infinity Stones":["Infinity Stones","Infinity Stone"],"Incursion":["incursion","incursions"],"Sentinels":["Sentinels","Sentinel"],"Celestials":["Celestials","Celestial"],"End of Time":["End of Time","Citadel"],"Time-slipping":["time-slipping","time-slip"],"Billy & Tommy":["Billy and Tommy"],"Red Hulk":["Red Hulk","President Ross"],"Fox (20th Century Fox)":["20th Century Fox","Fox"],"X-Men universe (Earth-10005)":["Earth-10005"],"Mutants":["mutants","mutant"],"Multiverse":["multiverse"],"\"Stolen lives\"":["stolen lives"],"\"To me, my X-Men!\"":["To me, my X-Men"],"Endgame: Encore":["Endgame: Encore"],"He Who Remains / Kang":["He Who Remains","Kang"],"The Void":["the Void"],"Pruning":["prunes","pruned","pruning"],"Anchor being":["anchor being"],"Shield":[],"Thunderbolts":["Thunderbolts"],"Avengers Tower / Watchtower":["Avengers Tower","Watchtower"],"Valentina":["Valentina"],"Deadpool":[],"Wolverine":[]};
+const FIRST=["Steve","Bucky","Peggy","Reed","Johnny","Bruce","Wanda","Yelena","Shuri","Cassie","Franklin","Alexei"];
+const EXTRA={"Doctor Doom":["Doom"],"Sentry":["Bob"]};
+const G=[],AM={};
+const addG=(t,ty,d,al)=>{const i=G.length;G.push([t,ty,d]);al.forEach(a=>{[a].forEach(x=>{if(x&&!(x in AM))AM[x]=i})})};
+IX.forEach(x=>addG(x[0],x[1],x[2],ALI[x[0]]||x[0].replace(/["“”]/g,"").replace(/\s*\(.*?\)/g,"").split(" / ")));
+C.forEach(c=>{if(c[1].includes(","))return;const al=[];if(!c[1].includes("("))al.push(c[1]);if(c[2])al.push(c[2]);const f=(c[2]||c[1]).split(" ")[0];if(FIRST.includes(f))al.push(f);al.push(...(EXTRA[c[1]]||[]));addG(c[1]+(c[2]&&c[2]!=c[1]?" ("+c[2]+")":""),tm[c[0]][1],c[4],al)});
+WA.forEach(w=>{const al=[];if(!/[(&]/.test(w[1]))al.push(w[1]);if(w[2]&&!w[2].includes("&"))al.push(w[2]);const f=(w[2]||w[1]).split(" ")[0];if(FIRST.includes(f))al.push(f);addG(w[1]+(w[2]&&w[2]!=w[1]?" ("+w[2]+")":""),w[4]=="e"?"Expected in Doomsday":"Not on the cast list",w[6],al)});
+const reE=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const GRE=new RegExp("(?<![\\w-])("+Object.keys(AM).sort((a,b)=>b.length-a.length).map(reE).join("|")+")(?![\\w-])","g");
+const SKIP="SUMMARY,A,H2,H3,H4,BUTTON,.gl,.tag,.w,.xo,.uq b";
+const link=(root,only)=>{const used=new Set();const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ nodes.forEach(n=>{const s=n.nodeValue;let m,last=0,frag=null;GRE.lastIndex=0;while((m=GRE.exec(s))){const i=AM[m[1]];if(used.has(i)||(only&&!["Place","Item","Term"].includes(G[i][1])))continue;used.add(i);frag=frag||document.createDocumentFragment();frag.append(s.slice(last,m.index));const sp=document.createElement("span");sp.className="gl";sp.tabIndex=0;sp.setAttribute("role","button");sp.dataset.g=i;sp.textContent=m[1];frag.append(sp);last=m.index+m[1].length}if(frag){frag.append(s.slice(last));n.replaceWith(frag)}})};
+document.querySelectorAll("#catch li, #exl .body, #where .wst").forEach(r=>link(r));document.querySelectorAll("#vl article, .ev").forEach(r=>link(r,1));
+const pop=document.createElement("div");pop.id="pop";pop.hidden=true;pop.setAttribute("role","tooltip");document.body.append(pop);let cur=null;
+const hide=()=>{pop.hidden=true;cur=null};
+const show=el=>{const g=G[el.dataset.g];pop.innerHTML=`<b>${esc(g[0])}</b><i>${esc(g[1])}</i><p>${esc(g[2])}</p>`;pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;let t=r.bottom+8;if(t+h>innerHeight-8)t=Math.max(8,r.top-h-8);pop.style.top=t+"px";pop.style.left=Math.min(Math.max(8,r.left),innerWidth-w-8)+"px";cur=el};
+document.addEventListener("click",e=>{const g=e.target.closest(".gl");if(g){e.preventDefault();e.stopPropagation();if(cur===g&&!HOV)hide();else show(g);return}if(!e.target.closest("#pop"))hide()},true);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")hide();const g=e.target.closest&&e.target.closest(".gl");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();show(g)}});
+addEventListener("scroll",hide,{passive:true});
+if(HOV){pop.addEventListener("mouseleave",hide);document.addEventListener("mouseover",e=>{const g=e.target.closest(".gl");if(g&&g!==cur)show(g)});document.addEventListener("mouseout",e=>{const g=e.target.closest(".gl");const to=e.relatedTarget;if(g&&!(to&&to.closest&&(to.closest("#pop")||to.closest(".gl")===g)))hide()})}
+try{navigator.serviceWorker&&location.protocol=="https:"&&navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+window.ddPdf=()=>{
+ root.classList.add("pdf");stopM();
+ document.querySelectorAll("details").forEach(d=>d.open=true);
+ setStep(MS.length+1);
+ const ids={};
+ document.querySelectorAll("#ixl .ix>div").forEach(r=>{const t=r.querySelector("b").textContent,i=IX.findIndex(x=>x[0]==t);if(i>=0){r.id="g"+i;ids[i]=1}});
+ document.querySelectorAll("#teams .c, #wgl .c").forEach(c=>{const n=c.querySelector("h4").firstChild.textContent.trim();const i=G.findIndex(g=>g[0]==n||g[0].startsWith(n+" ("));if(i>=0&&!ids[i]){c.id="g"+i;ids[i]=1}});
+ document.querySelectorAll(".gl").forEach(s=>{const i=s.dataset.g;if(ids[i]){const a=document.createElement("a");a.className="gl";a.href="#g"+i;a.textContent=s.textContent;s.replaceWith(a)}});
+};
+
+}
+</script>
+</body>
+</html>
