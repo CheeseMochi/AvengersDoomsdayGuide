@@ -13,5 +13,7 @@ On your phone, open the link and choose **Add to Home Screen**. It opens full sc
 - `manifest.webmanifest`, `icons/`: home-screen install
 - `sw.js`: offline support
 - `doomsday-guide.pdf`: static PDF edition
+- `share.png`: link-preview image for social posts
+- `social-preview.png`: the repo's social preview (Settings → General)
 
 Unofficial fan project, built from Marvel's announcements and trailers. Not affiliated with Marvel or Disney.
