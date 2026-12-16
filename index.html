@@ -486,7 +486,11 @@ const C=[
  ["av","Hawkeye","Kate Bishop","Hailee Steinfeld",
   "Young archer trained by Clint Barton, the original Hawkeye.",
   ["The Marvels (ending)","t:Hawkeye"],
-  "The latest name added to the cast."],
+  "A late addition to the cast, like Cassie Lang and Ms. Marvel."],
+ ["av","Ms. Marvel","Kamala Khan","Iman Vellani",
+  "Teenage superfan turned hero, who turned out to be a mutant. The Marvels ends with her recruiting young heroes, starting with Kate Bishop.",
+  ["The Marvels","t:Ms. Marvel"],
+  "Officially confirmed on Dec 10, when Marvel's countdown podcast, which she co-hosted, ended by revealing her chair. Fans expect a young-heroes team with Kate Bishop and Cassie Lang."],
  ["na","Winter Soldier (retired)","Bucky Barnes","Sebastian Stan",
   "Steve's best friend, once a brainwashed assassin, now a congressman leading the New Avengers.",
   ["The First Avenger","The Winter Soldier","Civil War","Infinity War","Endgame","Thunderbolts*","t:The Falcon and the Winter Soldier"],
@@ -867,7 +871,6 @@ const WA=[
  [2,"Black Widow (original)","Natasha Romanoff","Scarlett Johansson","g","Spy, founding Avenger and Yelena's sister.","Gave her life for the Soul Stone in Endgame. Yelena carries on.",["The Avengers","The Winter Soldier","Civil War","Infinity War","Endgame","Black Widow"]],
  [2,"Hawkeye (original)","Clint Barton","Jeremy Renner","n","Archer and founding Avenger.","Retired and passed the name to Kate Bishop, who is in Doomsday.",["The Avengers","Civil War","Endgame","t:Hawkeye"]],
  [2,"Vision","","Paul Bettany","n","Android Avenger and Wanda's love.","Rebuilt after Infinity War. His show, VisionQuest, follows him reconnecting with his son Tommy; its finale is where Doom wakes Wanda.",["Age of Ultron","Civil War","Infinity War","t:WandaVision","t:VisionQuest"]],
- [3,"Ms. Marvel","Kamala Khan","Iman Vellani","n","Teenage hero who turned out to be a mutant.","The Marvels ends with her recruiting Kate Bishop for a team of young heroes, with Cassie Lang next on her list.",["The Marvels","t:Ms. Marvel"]],
  [3,"Ironheart","Riri Williams","Dominique Thorne","n","Teen genius who builds her own Iron Man-style suit.","Last seen in her own show. No word on Doomsday.",["Wakanda Forever","t:Ironheart"]],
  [4,"Monica Rambeau","","Teyonah Parris","n","Captain Marvel's friend, with energy powers.","Fell into the X-Men's universe at the end of The Marvels, where Beast took care of her.",["The Marvels","t:WandaVision"]],
  [4,"Deadpool & Wolverine","Wade Wilson & Logan","Ryan Reynolds & Hugh Jackman","n","A wisecracking mercenary and the clawed mutant, from the Fox films.","Living in Deadpool's universe after their movie. Not on the cast list, though rumors swirl.",["Deadpool","Deadpool 2","Logan","Deadpool & Wolverine"],"DW"]
@@ -903,7 +906,7 @@ document.addEventListener("click",e=>{const g=e.target.closest(".gl");if(g){e.pr
 document.addEventListener("keydown",e=>{if(e.key=="Escape")hide();const g=e.target.closest&&e.target.closest(".gl");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();show(g)}});
 addEventListener("scroll",hide,{passive:true});
 if(HOV){pop.addEventListener("mouseleave",hide);document.addEventListener("mouseover",e=>{const g=e.target.closest(".gl");if(g&&g!==cur)show(g)});document.addEventListener("mouseout",e=>{const g=e.target.closest(".gl");const to=e.relatedTarget;if(g&&!(to&&to.closest&&(to.closest("#pop")||to.closest(".gl")===g)))hide()})}
-const TK={s:["Sexiest Man Alive","#ff6fae"],r:["Relationships","#ff8fb1"],f:["Family ties","#7fd4ff"],b:["Beef","#ff4a3d"],x:["Scandal","#ff9a4d"],u:["Fun fact","#5fb37a"]};
+const TK={g:["Set gossip","#b08cff"],q:["Rumors","#a3a9a6"],s:["Sexiest Man Alive","#ff6fae"],r:["Relationships","#ff8fb1"],f:["Family ties","#7fd4ff"],b:["Beef","#ff4a3d"],x:["Scandal","#ff9a4d"],u:["Fun fact","#5fb37a"]};
 const TEA=[
  ["s","Four of Doomsday's stars have been People's Sexiest Man Alive: Channing Tatum (2012), Chris Hemsworth (2014), Paul Rudd (2021) and Chris Evans (2022)."],
  ["s","Of the 20 men People named Sexiest Man Alive from 2007 to 2026, 11 have been in a Marvel movie. Matt Damon counts: he has a cameo in Thor: Ragnarok as an actor playing Loki."],
@@ -940,6 +943,22 @@ const TEA=[
  ["u","The Russo brothers, who direct Doomsday, won an Emmy for directing the pilot of Arrested Development."],
  ["u","Danny Ramirez, the new Falcon, was the pilot \"Fanboy\" in Top Gun: Maverick."],
  ["u","Kelsey Grammer, Beast, is better known as Frasier, and he brought that character back for a revival in 2023."],
+ ["b","On a New York Times video this month, Anthony Mackie was asked what he and Simu Liu first bonded over on the Doomsday set. His deadpan answer: \"How much we hated a certain actor.\" Liu: \"I literally cannot go anywhere with you.\" Neither named anyone."],
+ ["g","In the same video, Mackie said, \"They gave ___ a fake butt\" (the Times bleeped the name), and Simu Liu added that \"lots of people\" got padded backsides in their superhero suits."],
+ ["b","A viral clip from a London fan event this month showed Robert Downey Jr. hugging Kathryn Newton, then walking past Simu Liu to hug Sebastian Stan. Fans called it a snub. Liu told Deadline that online discussion doesn't leave much room for nuance, and that he had \"so many great moments\" with Downey."],
+ ["g","Simu Liu says the Doomsday base camp had an area the cast called \"Downey Land\": Robert Downey Jr.'s trailers, Andy Warhol-style art in which every character was Downey, and its own chefs and buffet."],
+ ["g","Simu Liu met Robert Downey Jr. for the first time in short shorts and flip-flops, and the outfit made it into the cast photo Downey posted. He told Jimmy Fallon he's still embarrassed."],
+ ["g","Simu Liu and Channing Tatum say Ian McKellen would nod along as the Russo brothers walked through a scene, then admit, \"I have no idea what's going on.\""],
+ ["b","When streamer Kai Cenat asked the Doomsday cast why Marvel hadn't called him for a role, Anthony Mackie told him: \"You're a bad actor, dude.\""],
+ ["r","At the London press conference, Robert Downey Jr. teased Pedro Pascal about Doom's history with Sue Storm: \"Me and your Mrs. get into it.\""],
+ ["q","In 2025, podcasters claimed two \"outspoken\" Doomsday actors clashed after a joke crossed a line, and that Marvel offered to film their scenes separately. No names were ever confirmed, and nobody in the cast has backed it up."],
+ ["u","Iman Vellani spent months co-hosting Marvel's official Doomsday countdown podcast. The final episode ended with the camera turning to her chair, revealing she's in the movie as Ms. Marvel."],
+ ["u","Marvel announced the Doomsday cast with a nearly six-hour livestream of actors' chairs being revealed one by one. It became Marvel's biggest livestream ever."],
+ ["r","Zendaya said this month that she'd already fallen in love with Tom Holland before his viral Lip Sync Battle performance."],
+ ["u","The Simpsons' new movie, The Simpsons vs. The Future, parodies the Doomsday trailer in its own trailer."],
+ ["u","Mark Ruffalo once accidentally livestreamed the first 20 minutes of Thor: Ragnarok from his pocket at a screening."],
+ ["u","Marvel stopped giving Tom Holland full scripts because he kept accidentally spoiling movies in interviews."],
+ ["u","Simu Liu says that after he lost his accounting job and started acting, his parents stopped taking him on family trips."],
  ["u","Rebecca Romijn's head-to-toe blue Mystique makeup reportedly took about nine hours to apply."]
 ];
 let deck=[],di=-1;
