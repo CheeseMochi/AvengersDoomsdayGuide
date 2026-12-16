@@ -1,7 +1,7 @@
 {
   "name": "Avengers: Doomsday cheat sheet",
   "short_name": "Doomsday",
-  "description": "A spoiler-safe family guide to Avengers: Doomsday: catch-up, who's who, explainers, timelines and an A–Z index.",
+  "description": "A spoiler-safe guide to Avengers: Doomsday for anyone who isn't a Marvel nut: catch-up, who's who, explainers, timelines and an A–Z index.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

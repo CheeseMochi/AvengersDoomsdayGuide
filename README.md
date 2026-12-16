@@ -1,6 +1,6 @@
 # Avengers: Doomsday cheat sheet
 
-A spoiler-safe family guide to *Avengers: Doomsday*: a two-minute catch-up, explainers, a side-by-side timeline of the universes, who's who, and an A–Z index. Built to be readable in a dark theater (tap **Theater mode** for a dim red screen).
+A spoiler-safe guide to *Avengers: Doomsday* for anyone who isn't a Marvel nut: a two-minute catch-up, explainers, a side-by-side timeline of the universes, who's who, and an A–Z index. Built to be readable in a dark theater (tap **Theater mode** for a dim red screen).
 
 **Live site:** https://cheesemochi.github.io/AvengersDoomsdayGuide/
 **PDF edition:** [doomsday-guide.pdf](doomsday-guide.pdf)
