@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .nav a{text-decoration:none;flex:none;padding:4px 0}
 .nav a:hover{color:var(--ink)}
 #res{display:none;padding:14px 0 18px}
-#res.on{display:block}
+#res.on{display:block;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #res .cnt{color:var(--mut);font-size:14px;margin-bottom:10px}
 </style>
 <div class="bar">
@@ -639,6 +639,7 @@ const drawIx=()=>{
 };
 xf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;xt=b.dataset.k;drawIx()});
 const q=document.getElementById("q"),res=document.getElementById("res");
+const fitRes=()=>{if(res.classList.contains("on"))res.style.maxHeight=Math.max(220,innerHeight-res.getBoundingClientRect().top-8)+"px"};addEventListener("resize",fitRes);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 q.addEventListener("input",()=>{
  const v=norm(q.value.trim());
@@ -652,6 +653,7 @@ q.addEventListener("input",()=>{
  res.className="on";
  const N=cs2.length+xs.length+vs.length+es.length+ws.length;
  res.innerHTML=N?`<div class="cnt">${N} match${N==1?"":"es"}</div>${cs2.length?`<div class="grid">${cs2.slice(0,6).map(c=>card(c,true)).join("")}</div>`:""}${es.length?`<p style="margin:0 0 10px">Explainers: ${es.slice(0,4).map(x=>`<a href="#${x[0]}" data-ex="${x[0]}" style="color:var(--acc)">${esc(x[1])}</a>`).join(" · ")}</p>`:""}${ws.length?`<div class="grid" style="margin-bottom:10px">${ws.slice(0,4).map(w=>wcard(w,true)).join("")}</div>`:""}${vs.length?`<div class="grid" style="margin-top:10px">${vs.slice(0,4).map(vcard).join("")}</div>`:""}${xs.length?`<div class="ix" style="margin-top:10px">${xs.slice(0,8).map(row).join("")}</div>`:""}`:`<div class="cnt">Nothing for “${esc(q.value)}”. Try part of a name, like “cap” or “witch”.</div>`;
+ fitRes();res.scrollTop=0;
 });
 const thb=document.getElementById("thb"),root=document.documentElement;
 const setTh=on=>{root.classList.toggle("th",on);thb.setAttribute("aria-pressed",on);thb.textContent=on?"Normal mode":"Theater mode";try{localStorage.setItem("dd-th",on?"1":"0")}catch(e){}};
