@@ -1,5 +1,5 @@
 // Offline support: the page is saved on first visit and refreshed whenever there's signal.
-const CACHE = "dd-v1";
+const CACHE = "dd-v2";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -33,7 +33,7 @@ self.addEventListener("fetch", e => {
     e.respondWith((async () => {
       try {
         const res = await Promise.race([
-          fetch(req),
+          fetch(req, { cache: "no-cache" }),
           new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
         ]);
         return put(req, res);
@@ -50,7 +50,7 @@ self.addEventListener("fetch", e => {
   if (!sameSite && !fonts) return;
   e.respondWith((async () => {
     const cached = await caches.match(req);
-    const fresh = fetch(req).then(r => put(req, r)).catch(() => cached);
+    const fresh = fetch(req, { cache: "no-cache" }).then(r => put(req, r)).catch(() => cached);
     return cached || fresh;
   })());
 });

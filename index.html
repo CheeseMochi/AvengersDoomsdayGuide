@@ -54,8 +54,11 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 <style>
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:wrap}
-.bar input{flex:1 1 220px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font-size:17px;padding:0 14px}
+.qw{position:relative;flex:1 1 220px;display:flex}
+.bar input{flex:1;width:100%;height:46px;padding-right:48px!important;border-radius:10px;border:1px solid var(--line);background:var(--pan);color:var(--ink);font-size:17px;padding:0 14px}
 .bar input::placeholder{color:var(--mut)}
+.bar input::-webkit-search-cancel-button{display:none}
+#qx{position:absolute;right:1px;top:1px;width:44px;height:44px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-size:22px;line-height:1;display:none}#qx.on{display:block}#qx:hover{color:var(--hi)}
 #thb{height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);font-weight:600;white-space:nowrap}
 #thb[aria-pressed=true]{background:var(--acc);color:#000}
 .bar .nav{display:flex;flex-wrap:nowrap;gap:18px;overflow-x:auto;font-size:15px;color:var(--mut);padding-bottom:8px}
@@ -67,7 +70,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 </style>
 <div class="bar">
   <div class="wrap">
-    <input id="q" type="search" placeholder="Who's that? Type a name, place or word…" autocomplete="off" aria-label="Search characters and terms">
+    <span class="qw"><input id="q" type="search" placeholder="Who's that? Type a name, place or word…" autocomplete="off" aria-label="Search characters and terms"><button id="qx" type="button" aria-label="Clear search">✕</button></span>
     <button id="thb" aria-pressed="false" title="Dim red screen for use in the theater">Theater mode</button>
   </div>
   <div class="wrap nav"><a href="#catch">Catch-up</a><a href="#exp">Explainers</a><a href="#tl">Timeline</a><a href="#who">Who's who</a><a href="#idx">Index A–Z</a><a href="#extra">If you have 30 minutes</a></div>
@@ -639,9 +642,10 @@ const drawIx=()=>{
 };
 xf.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;xt=b.dataset.k;drawIx()});
 const q=document.getElementById("q"),res=document.getElementById("res");
-const fitRes=()=>{if(res.classList.contains("on"))res.style.maxHeight=Math.max(220,innerHeight-res.getBoundingClientRect().top-8)+"px"};addEventListener("resize",fitRes);
+const fitRes=()=>{if(!res.classList.contains("on"))return;const vv=window.visualViewport,vh=vv?vv.height+vv.offsetTop:innerHeight;res.style.maxHeight=Math.max(160,vh-res.getBoundingClientRect().top-8)+"px"};addEventListener("resize",fitRes);window.visualViewport&&visualViewport.addEventListener("resize",fitRes);
+const qx=document.getElementById("qx");const clearQ=()=>{q.value="";q.dispatchEvent(new Event("input"));q.blur()};qx.addEventListener("click",clearQ);q.addEventListener("keydown",e=>{if(e.key=="Escape")clearQ()});
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-q.addEventListener("input",()=>{
+q.addEventListener("input",()=>{qx.classList.toggle("on",q.value.length>0);
  const v=norm(q.value.trim());
  if(v.length<2){res.className="";res.innerHTML="";return}
  const cs=C.filter(c=>norm([c[1],c[2],c[3],tm[c[0]][1]].join(" ")).includes(v));
