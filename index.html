@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Doomsday cheat sheet</title>
-<meta name="claude:search" content="A spoiler-safe cheat sheet for Avengers: Doomsday, written for people who haven't watched every Marvel movie and show. It has a quick pre-movie catch-up, a who's-who of every confirmed character grouped by team with the movies they appeared in, a guide to look-alike multiverse versions, a what-about guide to missing heroes, a list of unanswered questions, short explainers on the Time Heist, the Loki show and the multiverse, an animated side-by-side map of every universe's timeline with branch points, tap-to-define terms, and an A–Z index of places, items and terms. A search box and a dim red theater mode make it usable in a dark cinema. Think of it as a viewer's companion or field guide, with a PDF edition to download.">
+<meta name="claude:search" content="A spoiler-safe cheat sheet for Avengers: Doomsday, written for people who haven't watched every Marvel movie and show. It has a quick pre-movie catch-up, a who's-who of every confirmed character grouped by team with the movies they appeared in, a guide to look-alike multiverse versions, a what-about guide to missing heroes, a list of unanswered questions, short explainers on the Time Heist, the Loki show and the multiverse, an animated side-by-side map of every universe's timeline with branch points, tap-to-define terms, and an A–Z index of places, items and terms. A search box and a dim red theater mode make it usable in a dark cinema. Think of it as a viewer's companion or field guide, with a PDF edition to download, a one-screen tl;dr and a button that serves up random celebrity trivia about the cast.">
 <meta name="description" content="Avengers: Doomsday for anyone who isn't a Marvel nut: a spoiler-safe 2-minute catch-up, who's who, explainers, a side-by-side timeline of the universes, and a theater mode for the dark.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Doomsday cheat sheet">
@@ -89,6 +89,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 <header class="wrap hero">
   <div>
     <h1>Avengers: Doomsday cheat sheet</h1>
+    <div class="quick"><button type="button" data-ov="tldr">tl;dr</button><button type="button" data-ov="tea">I don't care about the plot, give me the tea</button></div>
     <p>For anyone who isn't a Marvel nut: everything you need to follow Doomsday, built only from Marvel's announcements, trailers and earlier movies. No leaks. Anything that's a fan theory is labelled <b>Theory</b>. During the movie, tap <b>Theater mode</b>, turn your brightness down, and search a name.</p>
     <div class="meta"><span>Opens <b>Fri, Dec 18</b></span><span>Rated <b>PG-13</b></span><span>Listed at about <b>2 hr 45 min</b></span><span>Next: <b>Secret Wars</b>, Dec 2027</span><span>Stay through the <b>credits</b></span></div>
   </div>
@@ -114,6 +115,59 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
     </g>
   </svg>
 </header>
+<style>
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
+.quick button{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--hi);font-weight:600;font-size:16px}
+.quick button:first-child{background:var(--acc);color:#000}
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+html.ovopen{overflow:hidden}
+.ovp{position:relative;width:100%;max-width:580px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:24px 22px 22px}
+.ovx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:22px}
+.ovx:hover{color:var(--hi)}
+.ovp h2{font-size:clamp(30px,6vw,40px);margin:0 40px 12px 0}
+.ovp>p{margin:0 0 14px}
+.eq{margin:10px 0 0;border-top:1px solid var(--line);padding-top:6px}
+.eq dt{font:600 15px Oswald,Impact,sans-serif;color:var(--acc);text-transform:uppercase;letter-spacing:.03em;margin-top:12px}
+.eq dd{margin:2px 0 0;color:var(--hi);font-size:18px}
+.tea{text-align:center;padding:30px 22px 22px}
+.tea .tk{color:var(--mut);font-size:14px;margin:0 30px 18px}
+.tt{display:inline-block;font:600 14px Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:4px 12px;border:1.5px solid var(--k);color:var(--k)}
+.tf{font-size:clamp(21px,4.6vw,26px);line-height:1.35;color:var(--hi);margin:16px 0 22px;min-height:7.2em;display:flex;align-items:center;justify-content:center}
+.tc{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+#teanext{min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--acc);color:#000;font-weight:700;font-size:17px}
+#teac{color:var(--mut);font-size:14px}
+.tea .tn{color:var(--mut);font-size:13px;margin:18px 0 0}
+.th .ovp{background:#000}.th #teanext,.th .quick button:first-child{background:var(--acc);color:#000}
+.pdf .quick,.pdf .ovx,.pdf #ov-tea{display:none!important}
+.pdf #ov-tldr{display:block!important;position:static;background:none;padding:0 max(16px,4vw);max-width:1240px;margin:0 auto 24px}
+.pdf #ov-tldr .ovp{max-width:none;max-height:none;overflow:visible}
+</style>
+<div class="ov" id="ov-tldr" role="dialog" aria-modal="true" aria-labelledby="tldr-h" hidden>
+  <div class="ovp">
+    <button class="ovx" type="button" aria-label="Close">✕</button>
+    <h2 id="tldr-h">tl;dr</h2>
+    <p>Like every Marvel movie, there's a big bad guy who justifies doing terrible things to "fix" a perceived problem in the universe, or to settle a personal vendetta. And there are heroes who want to save everyone and everything, so they team up to stop the big bad. They usually lose first, then rally and win, at a cost that creates a future problem. There's often a twist or a surprise.</p>
+    <p style="font:600 20px Oswald,Impact,sans-serif;color:var(--hi);margin:18px 0 0">In this movie:</p>
+    <dl class="eq">
+      <dt>Big bad</dt><dd>Doctor Doom</dd>
+      <dt>Terrible things</dt><dd>? We'll find out about halfway through.</dd>
+      <dt>Perceived problem</dt><dd>Universes are colliding.</dd>
+      <dt>Heroes</dt><dd>The Avengers, the New Avengers, the X-Men and the Fantastic Four</dd>
+      <dt>Will they lose?</dt><dd>Secret Wars is next year, so they probably lose in Doomsday.</dd>
+    </dl>
+  </div>
+</div>
+<div class="ov" id="ov-tea" role="dialog" aria-modal="true" aria-label="Give me the tea" hidden>
+  <div class="ovp tea">
+    <button class="ovx" type="button" aria-label="Close">✕</button>
+    <p class="tk">I don't care about the plot. Give me the tea.</p>
+    <span class="tt" id="teat"></span>
+    <p class="tf" id="teaf" aria-live="polite"></p>
+    <div class="tc"><button id="teanext" type="button">Spill another</button><span id="teac"></span></div>
+    <p class="tn">Real-world gossip about the cast and the franchise, as reported publicly. None of it is in the movie.</p>
+  </div>
+</div>
 <p class="wrap pdfnote" style="display:none;color:var(--mut);font-size:14px;margin:0 auto 18px">PDF edition. The interactive version, with search, tap-to-define terms and the animated timeline, is at <a href="https://cheesemochi.github.io/AvengersDoomsdayGuide/" style="color:var(--acc)">cheesemochi.github.io/AvengersDoomsdayGuide</a>. Underlined words link to their index entry.</p>
 
 <style>
@@ -849,6 +903,56 @@ document.addEventListener("click",e=>{const g=e.target.closest(".gl");if(g){e.pr
 document.addEventListener("keydown",e=>{if(e.key=="Escape")hide();const g=e.target.closest&&e.target.closest(".gl");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();show(g)}});
 addEventListener("scroll",hide,{passive:true});
 if(HOV){pop.addEventListener("mouseleave",hide);document.addEventListener("mouseover",e=>{const g=e.target.closest(".gl");if(g&&g!==cur)show(g)});document.addEventListener("mouseout",e=>{const g=e.target.closest(".gl");const to=e.relatedTarget;if(g&&!(to&&to.closest&&(to.closest("#pop")||to.closest(".gl")===g)))hide()})}
+const TK={s:["Sexiest Man Alive","#ff6fae"],r:["Relationships","#ff8fb1"],f:["Family ties","#7fd4ff"],b:["Beef","#ff4a3d"],x:["Scandal","#ff9a4d"],u:["Fun fact","#5fb37a"]};
+const TEA=[
+ ["s","Four of Doomsday's stars have been People's Sexiest Man Alive: Channing Tatum (2012), Chris Hemsworth (2014), Paul Rudd (2021) and Chris Evans (2022)."],
+ ["s","Of the 20 men People named Sexiest Man Alive from 2007 to 2026, 11 have been in a Marvel movie. Matt Damon counts: he has a cameo in Thor: Ragnarok as an actor playing Loki."],
+ ["s","Bradley Cooper was Sexiest Man Alive in 2011. In the Marvel movies you mostly just hear him: he's the voice of Rocket Raccoon."],
+ ["s","John Krasinski, 2024's Sexiest Man Alive, played a different Reed Richards in Multiverse of Madness and didn't survive the scene. Pedro Pascal has the job now."],
+ ["r","Ian McKellen officiated Patrick Stewart's wedding in 2013. Magneto married off Professor X."],
+ ["r","Hailee Steinfeld, the new Hawkeye, married Buffalo Bills quarterback Josh Allen in May 2025."],
+ ["r","Tom Hiddleston dated Taylor Swift in 2016 and was photographed in an \"I ♥ T.S.\" tank top. He later got engaged to actor Zawe Ashton."],
+ ["r","Vanessa Kirby revealed her real-life pregnancy at a Fantastic Four event in 2025, while promoting a movie in which her character is pregnant."],
+ ["r","Chris Evans married Portuguese actor Alba Baptista in a private ceremony in 2023."],
+ ["r","Rebecca Romijn (Mystique) was once married to John Stamos. She's now married to Jerry O'Connell."],
+ ["r","Tom Holland and Zendaya, Spider-Man's Peter and MJ, got engaged in early 2025."],
+ ["r","Pedro Pascal and Sarah Paulson have been best friends since the 1990s, when both were struggling actors in New York."],
+ ["f","Wyatt Russell (U.S. Agent) is the son of Kurt Russell and Goldie Hawn. His dad played Star-Lord's father, Ego, in Guardians of the Galaxy Vol. 2."],
+ ["f","Lewis Pullman, the Sentry, is the son of Bill Pullman, the president from Independence Day."],
+ ["f","Benedict Cumberbatch is a distant relative of King Richard III, and read a poem at the king's reburial in 2015."],
+ ["b","In 2019 Martin Scorsese said Marvel movies are \"not cinema\" and compared them to theme parks. Francis Ford Coppola went further and called them \"despicable.\""],
+ ["b","Ryan Reynolds and Hugh Jackman kept up a fake feud for years, roasting each other in ads and posts. Then they co-starred in Deadpool & Wolverine."],
+ ["b","Terrence Howard was the original Rhodey in Iron Man. After a pay dispute, Don Cheadle took over the role for Iron Man 2."],
+ ["b","Edward Norton played the Hulk in 2008. After a falling-out with Marvel, Mark Ruffalo replaced him for The Avengers."],
+ ["x","Scarlett Johansson sued Disney in 2021, saying Black Widow's same-day streaming release cost her money. They settled about two months later."],
+ ["x","Disney fired Guardians director James Gunn in 2018 over old tweets, then rehired him. He went on to run DC's movies, until he stepped down in November 2026 and DC hired a Marvel veteran to replace him."],
+ ["u","Robert Downey Jr. won his first Oscar in 2024 for Oppenheimer. That summer he revealed himself as Doctor Doom at Comic-Con by pulling off a mask on stage."],
+ ["u","Simu Liu was laid off from an accounting job at Deloitte, did stock-photo modeling, and tweeted at Marvel in 2014 asking for a meeting. Five years later he was cast as Shang-Chi."],
+ ["u","For years, whenever Paul Rudd went on Conan to promote a movie, he showed the same clip from the 1988 flop Mac and Me instead."],
+ ["u","Alan Cumming, Nightcrawler, is now best known to reality TV fans as the host of The Traitors."],
+ ["u","Two of the Fantastic Four were in Gladiator II together: Pedro Pascal and Joseph Quinn, who played one of the emperors."],
+ ["u","Joseph Quinn, the Human Torch, was Eddie Munson in Stranger Things, and is set to play George Harrison in Sam Mendes's Beatles movies."],
+ ["u","Ebon Moss-Bachrach, The Thing, won an Emmy for playing cousin Richie on The Bear."],
+ ["u","Vanessa Kirby played Princess Margaret in The Crown before becoming the Invisible Woman."],
+ ["u","Sebastian Stan won a Golden Globe in 2025 for A Different Man, and got an Oscar nomination the same year for playing Donald Trump in The Apprentice."],
+ ["u","Channing Tatum spent years trying to get a Gambit movie made at Fox. It was scrapped after Disney bought Fox, and he finally played Gambit in Deadpool & Wolverine."],
+ ["u","James Marsden's Cyclops was killed off early in X-Men: The Last Stand, reportedly because he'd signed on to Superman Returns to play Lois Lane's fiancé."],
+ ["u","The Russo brothers, who direct Doomsday, won an Emmy for directing the pilot of Arrested Development."],
+ ["u","Danny Ramirez, the new Falcon, was the pilot \"Fanboy\" in Top Gun: Maverick."],
+ ["u","Kelsey Grammer, Beast, is better known as Frasier, and he brought that character back for a revival in 2023."],
+ ["u","Rebecca Romijn's head-to-toe blue Mystique makeup reportedly took about nine hours to apply."]
+];
+let deck=[],di=-1;
+const shuffle=()=>{deck=TEA.map((_,i)=>i);for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}di=-1};
+const teat=document.getElementById("teat"),teaf=document.getElementById("teaf"),teac=document.getElementById("teac");
+const nextTea=()=>{if(di>=deck.length-1)shuffle();di++;const[k,t]=TEA[deck[di]];teat.textContent=TK[k][0];teat.style.setProperty("--k",TK[k][1]);teaf.textContent=t;teac.textContent=`${di+1} of ${TEA.length}`};
+document.getElementById("teanext").addEventListener("click",nextTea);
+let ovLast=null;
+const closeOv=()=>{document.querySelectorAll(".ov").forEach(o=>o.hidden=true);root.classList.remove("ovopen");if(ovLast)ovLast.focus()};
+const openOv=(id,btn)=>{ovLast=btn||null;const o=document.getElementById("ov-"+id);if(id=="tea"&&di<0){shuffle();nextTea()}o.hidden=false;root.classList.add("ovopen");o.querySelector(id=="tea"?"#teanext":".ovx").focus()};
+document.querySelectorAll("[data-ov]").forEach(b=>b.addEventListener("click",()=>openOv(b.dataset.ov,b)));
+document.querySelectorAll(".ov").forEach(o=>{o.addEventListener("click",e=>{if(e.target===o||e.target.closest(".ovx"))closeOv()})});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&document.querySelector(".ov:not([hidden])"))closeOv()});
 try{navigator.serviceWorker&&location.protocol=="https:"&&navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 window.ddPdf=()=>{
  root.classList.add("pdf");stopM();
